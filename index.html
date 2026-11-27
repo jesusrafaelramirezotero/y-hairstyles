@@ -1,0 +1,2062 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>my hairstyles — Análisis de Cabello y Estilo</title>
+
+  <!-- Tipografías editoriales y modernas -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            display: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+          },
+          colors: {
+            obsidian: '#070B14',
+            midnight: '#0E1526',
+            slatecard: '#131C31',
+            gold: {
+              200: '#F5E6C8',
+              300: '#E7CA94',
+              400: '#D4AF6A',
+              500: '#B89047',
+              600: '#926E2D'
+            },
+            amethyst: {
+              200: '#DDD6FE',
+              300: '#C4B5FD',
+              400: '#A78BFA',
+              500: '#8B5CF6',
+              600: '#7C3AED'
+            }
+          },
+          boxShadow: {
+            luxury: '0 24px 60px -18px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(231, 202, 148, 0.12)',
+            goldglow: '0 10px 30px -8px rgba(212, 175, 106, 0.45)',
+            card: '0 12px 32px -12px rgba(0, 0, 0, 0.65)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #070B14;
+      color: #F8FAFC;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Fondo arquitectónico con iluminación de estudio */
+    .studio-bg {
+      background-color: #070B14;
+      background-image:
+        radial-gradient(circle at 50% 18%, rgba(212, 175, 106, 0.14) 0%, rgba(14, 21, 38, 0.35) 38%, transparent 68%),
+        radial-gradient(circle at 12% 72%, rgba(139, 92, 246, 0.12) 0%, transparent 45%),
+        radial-gradient(circle at 88% 68%, rgba(212, 175, 106, 0.09) 0%, transparent 45%);
+    }
+
+    /* Tarjetas con efecto cristal premium */
+    .glass-card {
+      background: linear-gradient(155deg, rgba(22, 31, 52, 0.82) 0%, rgba(11, 17, 30, 0.88) 100%);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow: 0 14px 36px -14px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .glass-card:hover {
+      border-color: rgba(231, 202, 148, 0.32);
+    }
+
+    /* Botón metálico dorado */
+    .btn-gold {
+      background: linear-gradient(135deg, #F0D9AA 0%, #D4AF6A 52%, #B5893D 100%);
+      color: #0B101D;
+      box-shadow: 0 10px 28px -8px rgba(212, 175, 106, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+      transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-gold:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+      box-shadow: 0 14px 34px -8px rgba(212, 175, 106, 0.68), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+    }
+
+    .btn-gold:active {
+      transform: translateY(0);
+    }
+
+    /* Botón degradado oro a violeta (referencia) */
+    .btn-studio-cta {
+      background: linear-gradient(95deg, #C7A25E 0%, #8E74A6 52%, #6D52B5 100%);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 14px 34px -10px rgba(124, 58, 237, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      transition: transform 0.22s ease, filter 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .btn-studio-cta:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+      box-shadow: 0 18px 40px -10px rgba(124, 58, 237, 0.62);
+    }
+
+    /* Animación de escaneo biométrico */
+    @keyframes scanBeam {
+      0% { top: 6%; opacity: 0; }
+      15% { opacity: 0.95; }
+      85% { opacity: 0.95; }
+      100% { top: 94%; opacity: 0; }
+    }
+
+    .scan-beam {
+      position: absolute;
+      left: 6%;
+      right: 6%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent 0%, #E7CA94 25%, #FFFFFF 50%, #A78BFA 75%, transparent 100%);
+      box-shadow: 0 0 18px 3px rgba(231, 202, 148, 0.65);
+      animation: scanBeam 2.1s ease-in-out infinite;
+    }
+
+    /* Titular fluido */
+    .hero-title {
+      font-size: clamp(1.55rem, 3.4vw, 2.75rem);
+      line-height: 1.12;
+      letter-spacing: 0.04em;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1.2rem, 2.6vw, 2.05rem);
+      line-height: 1.15;
+      letter-spacing: 0.08em;
+    }
+
+    /* Scrollbar elegante para modales */
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: rgba(231, 202, 148, 0.28);
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: rgba(231, 202, 148, 0.5);
+    }
+
+    /* Select dark nativo */
+    select option {
+      background-color: #0E1526;
+      color: #F8FAFC;
+    }
+  </style>
+</head>
+<body class="studio-bg min-h-screen flex flex-col selection:bg-gold-400/30 selection:text-gold-200">
+
+  <!-- Input oculto para subir fotografía -->
+  <input id="file-input" type="file" accept="image/*" class="hidden" />
+
+  <!-- ===================================================================== -->
+  <!-- BARRA DE NAVEGACIÓN SUPERIOR (AUTOESCALABLE)                           -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 w-full bg-obsidian/80 backdrop-blur-xl border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 sm:py-3 flex flex-wrap items-center justify-between gap-2.5">
+      <!-- Marca -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-gold-300/25 via-gold-400/10 to-amethyst-500/20 border border-gold-300/35 flex items-center justify-center shrink-0">
+          <!-- Ícono de tijeras y peine de barbería -->
+          <svg width="21" height="21" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="#E7CA94" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="6" cy="6" r="2.5" />
+            <circle cx="6" cy="18" r="2.5" />
+            <line x1="19" y1="5" x2="8" y2="16" />
+            <line x1="13.5" y1="13.5" x2="19" y2="19" />
+            <line x1="8" y1="8" x2="11.5" y2="11.5" />
+            <path d="M18 3v18" stroke="#C4B5FD" stroke-width="1.6" />
+            <path d="M18 6h2.5M18 9.5h2.5M18 13h2.5M18 16.5h2.5" stroke="#C4B5FD" stroke-width="1.5" />
+          </svg>
+        </div>
+        <div class="leading-tight truncate">
+          <div class="flex items-center gap-1.5">
+            <span class="font-bold text-sm sm:text-base tracking-wide text-white">my hairstyles</span>
+            <span class="text-[10px] font-bold uppercase tracking-widest px-1.5 py-0.5 rounded-md bg-gold-400/15 text-gold-300 border border-gold-400/30">IA</span>
+          </div>
+          <p class="text-[10px] sm:text-[11px] text-slate-400 hidden min-[400px]:block">Barbería &amp; Peluquería Inteligente</p>
+        </div>
+      </div>
+
+      <!-- Acciones siempre visibles y adaptables -->
+      <div class="flex items-center flex-wrap gap-1.5 sm:gap-2">
+        <!-- Botón Comparar A/B con ícono de espejo de peluquería -->
+        <button id="btn-open-compare" type="button" class="relative px-2.5 sm:px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/12 hover:border-amethyst-400/40 text-xs font-semibold text-slate-200 flex items-center gap-1.5 transition cursor-pointer" title="Comparar estilos lado a lado">
+          <svg width="16" height="16" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="#C4B5FD" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <ellipse cx="12" cy="9" rx="6" ry="7" />
+            <path d="M12 16v5" />
+            <path d="M9.5 21h5" />
+            <path d="M9.5 6.5l1.5-1.5" />
+          </svg>
+          <span class="hidden sm:inline">Comparar</span>
+          <span id="compare-badge" class="hidden min-w-[18px] h-[18px] px-1 rounded-full bg-amethyst-500 text-white text-[10px] font-bold flex items-center justify-center">0</span>
+        </button>
+
+        <!-- Botón Cámara -->
+        <button id="btn-open-camera" type="button" class="px-2.5 sm:px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/12 hover:border-gold-400/45 text-xs font-semibold text-slate-100 flex items-center gap-1.5 transition cursor-pointer" title="Tomar selfie con cámara">
+          <svg width="15" height="15" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="#E7CA94" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+            <circle cx="12" cy="13" r="4" />
+          </svg>
+          <span>Cámara</span>
+        </button>
+
+        <!-- Botón Subir Foto -->
+        <button id="btn-upload-photo" type="button" class="btn-gold px-3 sm:px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer" title="Subir foto desde galería">
+          <svg width="15" height="15" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="#0B101D" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="17 8 12 3 7 8" />
+            <line x1="12" y1="3" x2="12" y2="15" />
+          </svg>
+          <span>Subir Foto</span>
+        </button>
+
+        <!-- Botón Ajustes (Clave API) -->
+        <button id="btn-open-settings" type="button" class="relative p-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/12 hover:border-gold-400/45 text-slate-200 transition cursor-pointer" title="Ajustes de clave API Gemini" aria-label="Ajustes">
+          <svg width="17" height="17" class="w-4 h-4 sm:w-[18px] sm:h-[18px]" viewBox="0 0 24 24" fill="none" stroke="#E7CA94" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+          </svg>
+          <span id="settings-active-dot" class="hidden absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-emerald-400 ring-2 ring-obsidian"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- CONTENIDO PRINCIPAL                                                    -->
+  <!-- ===================================================================== -->
+  <main class="flex-1 w-full max-w-7xl mx-auto px-3 sm:px-6 pt-6 sm:pt-9 pb-12">
+
+    <!-- Encabezado Editorial -->
+    <section class="text-center max-w-3xl mx-auto mb-6 sm:mb-8">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-gold-400/10 border border-gold-300/25 text-gold-300 text-[11px] font-semibold tracking-[0.18em] uppercase mb-3">
+        <!-- Ícono poste de barbería (barber pole) -->
+        <svg width="14" height="14" class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="#E7CA94" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="8" y="5" width="8" height="14" rx="2" />
+          <line x1="7" y1="5" x2="17" y2="5" />
+          <line x1="7" y1="19" x2="17" y2="19" />
+          <circle cx="12" cy="2.8" r="1.2" fill="#E7CA94" stroke="none" />
+          <line x1="8" y1="9.5" x2="16" y2="7" stroke="#C4B5FD" />
+          <line x1="8" y1="14" x2="16" y2="11.5" stroke="#E7CA94" />
+          <line x1="8" y1="18" x2="16" y2="15.5" stroke="#C4B5FD" />
+        </svg>
+        <span>my hairstyles • Barbería &amp; Peluquería IA</span>
+      </div>
+
+      <h1 class="hero-title font-extrabold uppercase text-white tracking-wider">
+        ANÁLISIS DE CABELLO Y ESTILO CON IA
+      </h1>
+      <p class="hero-subtitle font-serif italic font-bold text-transparent bg-clip-text bg-gradient-to-r from-gold-200 via-gold-400 to-amethyst-300 mt-1">
+        EN SEGUNDOS
+      </p>
+
+      <!-- Selector de categoría: Masculino / Femenino / Unisex -->
+      <div class="mt-5 inline-flex items-center p-1 rounded-2xl bg-midnight/90 border border-white/10 shadow-card">
+        <button type="button" data-style-filter="masculino" class="style-filter-btn px-3.5 sm:px-5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer inline-flex items-center gap-1.5">
+          <!-- Ícono navaja/barbería -->
+          <svg width="15" height="15" class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 18l10-10 4 4-8 8H4z" />
+            <path d="M14 8l2-2a2.1 2.1 0 0 1 3 3l-2 2" />
+            <line x1="2" y1="20" x2="10" y2="20" />
+          </svg>
+          <span>Masculino</span>
+        </button>
+        <button type="button" data-style-filter="femenino" class="style-filter-btn px-3.5 sm:px-5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer inline-flex items-center gap-1.5">
+          <!-- Ícono secador de peluquería -->
+          <svg width="15" height="15" class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6a5 5 0 0 1 0 10H9l-5-2V8l5-2h9z" />
+            <path d="M13 16l-1.5 5H9l1.2-5" />
+            <circle cx="17.5" cy="11" r="1.5" />
+          </svg>
+          <span>Femenino</span>
+        </button>
+        <button type="button" data-style-filter="unisex" class="style-filter-btn px-3.5 sm:px-5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer inline-flex items-center gap-1.5">
+          <!-- Ícono tijeras de peluquería -->
+          <svg width="15" height="15" class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="6" cy="6" r="2.5" />
+            <circle cx="6" cy="18" r="2.5" />
+            <line x1="20" y1="4" x2="8" y2="16" />
+            <line x1="14" y1="14" x2="20" y2="20" />
+            <line x1="8" y1="8" x2="12" y2="12" />
+          </svg>
+          <span>Unisex</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- ESCENARIO DE ANÁLISIS BIOMÉTRICO (3 COLUMNAS EN DESKTOP)             -->
+    <!-- =================================================================== -->
+    <section class="relative grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-4 items-center mb-8 sm:mb-10">
+
+      <!-- COLUMNA IZQUIERDA: 3 MÉTRICAS -->
+      <div class="order-2 lg:order-1 lg:col-span-4 grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-3.5 sm:gap-4">
+
+        <!-- Tarjeta 1: Densidad de Cabello -->
+        <div class="relative glass-card rounded-2xl p-4 sm:p-5">
+          <!-- Conector visual escritorio -->
+          <div class="hidden lg:flex items-center absolute top-1/2 -right-10 -translate-y-1/2 pointer-events-none">
+            <span class="w-2 h-2 rounded-full bg-gold-300 shadow-[0_0_8px_#E7CA94]"></span>
+            <span class="w-8 h-[1.5px] bg-gradient-to-r from-gold-300/80 to-gold-300/15"></span>
+          </div>
+
+          <div class="flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-xl bg-gold-400/12 border border-gold-300/25 flex items-center justify-center shrink-0">
+              <svg width="22" height="22" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="#E7CA94" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 19c2-4 2-10 1-14" />
+                <path d="M12 19c2-4 2-10 1-14" />
+                <path d="M19 19c2-4 2-10 1-14" />
+                <path d="M3 19h18" />
+              </svg>
+            </div>
+            <div class="min-w-0 flex-1">
+              <p class="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-400">Densidad</p>
+              <div class="flex items-baseline gap-1.5 mt-0.5">
+                <span id="metric-density-score" class="text-lg font-extrabold text-white">80</span>
+                <span class="text-gold-300">•</span>
+                <span id="metric-density-label" class="text-sm font-medium text-gold-200 truncate">Media</span>
+              </div>
+            </div>
+          </div>
+          <div class="mt-3 h-1.5 w-full rounded-full bg-white/8 overflow-hidden">
+            <div id="metric-density-bar" class="h-full rounded-full bg-gradient-to-r from-gold-500 to-gold-200 transition-all duration-700" style="width: 80%;"></div>
+          </div>
+        </div>
+
+        <!-- Tarjeta 2: Textura de Cabello -->
+        <div class="relative glass-card rounded-2xl p-4 sm:p-5">
+          <div class="hidden lg:flex items-center absolute top-1/2 -right-10 -translate-y-1/2 pointer-events-none">
+            <span class="w-2 h-2 rounded-full bg-gold-300 shadow-[0_0_8px_#E7CA94]"></span>
+            <span class="w-8 h-[1.5px] bg-gradient-to-r from-gold-300/80 to-gold-300/15"></span>
+          </div>
+
+          <div class="flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-xl bg-amethyst-500/15 border border-amethyst-400/30 flex items-center justify-center shrink-0">
+              <svg width="22" height="22" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="#C4B5FD" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M6 4c2 2 2 4 0 6s-2 4 0 6 2 4 0 4" />
+                <path d="M12 4c2 2 2 4 0 6s-2 4 0 6 2 4 0 4" />
+                <path d="M18 4c2 2 2 4 0 6s-2 4 0 6 2 4 0 4" />
+              </svg>
+            </div>
+            <div class="min-w-0 flex-1">
+              <p class="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-400">Textura</p>
+              <div class="flex items-baseline gap-1.5 mt-0.5">
+                <span id="metric-texture-score" class="text-lg font-extrabold text-white">85</span>
+                <span class="text-amethyst-300">•</span>
+                <span id="metric-texture-label" class="text-sm font-medium text-amethyst-200 truncate">Ondulado</span>
+              </div>
+            </div>
+          </div>
+          <div class="mt-3 h-1.5 w-full rounded-full bg-white/8 overflow-hidden">
+            <div id="metric-texture-bar" class="h-full rounded-full bg-gradient-to-r from-amethyst-600 to-amethyst-300 transition-all duration-700" style="width: 85%;"></div>
+          </div>
+        </div>
+
+        <!-- Tarjeta 3: Corte Actual -->
+        <div class="relative glass-card rounded-2xl p-4 sm:p-5">
+          <div class="hidden lg:flex items-center absolute top-1/2 -right-10 -translate-y-1/2 pointer-events-none">
+            <span class="w-2 h-2 rounded-full bg-gold-300 shadow-[0_0_8px_#E7CA94]"></span>
+            <span class="w-8 h-[1.5px] bg-gradient-to-r from-gold-300/80 to-gold-300/15"></span>
+          </div>
+
+          <div class="flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-xl bg-gold-400/12 border border-gold-300/25 flex items-center justify-center shrink-0">
+              <svg width="22" height="22" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="#E7CA94" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3a6 6 0 0 0-6 6v2a6 6 0 0 0 12 0V9a6 6 0 0 0-6-6z" />
+                <path d="M6 9c2-2 4-2.5 6-2.5S16 7 18 9" />
+                <path d="M9 20.5c1 .5 2 .7 3 .7s2-.2 3-.7" />
+              </svg>
+            </div>
+            <div class="min-w-0 flex-1">
+              <p class="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-400">Corte Actual</p>
+              <div class="flex items-baseline gap-1.5 mt-0.5">
+                <span id="metric-current-score" class="text-lg font-extrabold text-white">75</span>
+                <span class="text-gold-300">•</span>
+                <span id="metric-current-label" class="text-sm font-medium text-gold-200 truncate">Actualizable</span>
+              </div>
+            </div>
+          </div>
+          <div class="mt-3 h-1.5 w-full rounded-full bg-white/8 overflow-hidden">
+            <div id="metric-current-bar" class="h-full rounded-full bg-gradient-to-r from-gold-500 to-amethyst-400 transition-all duration-700" style="width: 75%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- COLUMNA CENTRAL: RETRATO BIOMÉTRICO -->
+      <div class="order-1 lg:order-2 lg:col-span-4 flex flex-col items-center">
+        <div class="relative w-full max-w-[300px] sm:max-w-[340px] aspect-[4/5] rounded-[28px] p-2 bg-gradient-to-b from-gold-300/35 via-white/10 to-amethyst-500/30 shadow-luxury">
+          <div class="relative w-full h-full rounded-[22px] overflow-hidden bg-midnight flex items-center justify-center">
+
+            <!-- Foto del usuario (oculta hasta subir/capturar) -->
+            <img id="portrait-image" src="" alt="Retrato del usuario" class="hidden w-full h-full object-cover object-center" />
+
+            <!-- Retrato SVG elegante por defecto (modo demostración) -->
+            <div id="portrait-demo-svg" class="w-full h-full flex flex-col items-center justify-end bg-gradient-to-b from-[#17213A] via-[#0F172A] to-[#090E1B] relative overflow-hidden">
+              <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_32%,rgba(231,202,148,0.22),transparent_62%)]"></div>
+              <svg viewBox="0 0 320 400" class="w-full h-full relative z-10" xmlns="http://www.w3.org/2000/svg" aria-label="Retrato de demostración">
+                <defs>
+                  <linearGradient id="demoSkin" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#E8C6A8" />
+                    <stop offset="100%" stop-color="#C89B7B" />
+                  </linearGradient>
+                  <linearGradient id="demoHair" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#E7CA94" />
+                    <stop offset="55%" stop-color="#B98E4F" />
+                    <stop offset="100%" stop-color="#6F5127" />
+                  </linearGradient>
+                  <linearGradient id="demoShirt" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#3B1E47" />
+                    <stop offset="100%" stop-color="#1A0D24" />
+                  </linearGradient>
+                </defs>
+                <!-- Hombros -->
+                <path d="M22 400 C36 332, 92 308, 160 308 C228 308, 284 332, 298 400 Z" fill="url(#demoShirt)" />
+                <!-- Cuello -->
+                <path d="M132 268 L132 322 C148 334, 172 334, 188 322 L188 268 Z" fill="#BC8E6E" />
+                <!-- Orejas -->
+                <ellipse cx="95" cy="196" rx="10" ry="22" fill="#D5AE8F" />
+                <ellipse cx="225" cy="196" rx="10" ry="22" fill="#D5AE8F" />
+                <!-- Rostro -->
+                <path d="M100 155 C100 108, 220 108, 220 155 L218 214 C216 254, 188 282, 160 284 C132 282, 104 254, 102 214 Z" fill="url(#demoSkin)" />
+                <!-- Sombra de barba estilizada -->
+                <path d="M104 216 C106 256, 134 282, 160 284 C186 282, 214 256, 216 216 C206 234, 188 242, 160 242 C132 242, 114 234, 104 216 Z" fill="#5D4432" opacity="0.28" />
+                <!-- Cejas -->
+                <path d="M119 166 Q134 160 148 165" stroke="#6E5132" stroke-width="4" stroke-linecap="round" fill="none" />
+                <path d="M172 165 Q186 160 201 166" stroke="#6E5132" stroke-width="4" stroke-linecap="round" fill="none" />
+                <!-- Ojos -->
+                <ellipse cx="134" cy="182" rx="9" ry="5" fill="#FFFFFF" />
+                <circle cx="134" cy="182" r="4.2" fill="#3B6285" />
+                <circle cx="135.5" cy="180.5" r="1.3" fill="#FFFFFF" />
+                <ellipse cx="186" cy="182" rx="9" ry="5" fill="#FFFFFF" />
+                <circle cx="186" cy="182" r="4.2" fill="#3B6285" />
+                <circle cx="187.5" cy="180.5" r="1.3" fill="#FFFFFF" />
+                <!-- Nariz -->
+                <path d="M160 180 L156 215 Q160 220 164 215" stroke="#AF8060" stroke-width="2.5" stroke-linecap="round" fill="none" />
+                <!-- Boca -->
+                <path d="M142 242 Q160 250 178 242" stroke="#9B6352" stroke-width="3.2" stroke-linecap="round" fill="none" />
+                <!-- Cabello texturizado -->
+                <path d="M92 174 C88 122, 110 74, 162 72 C214 70, 234 114, 228 174 C222 146, 212 132, 198 126 C182 136, 152 136, 126 124 C108 134, 98 150, 92 174 Z" fill="url(#demoHair)" />
+                <path d="M114 96 Q148 76 196 92" stroke="#F5E6C8" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.55" />
+                <path d="M126 112 Q162 94 204 110" stroke="#F5E6C8" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.4" />
+              </svg>
+            </div>
+
+            <!-- Esquinas biométricas doradas -->
+            <div class="pointer-events-none absolute inset-3">
+              <span class="absolute top-0 left-0 w-5 h-5 border-t-2 border-l-2 border-gold-300/75 rounded-tl-lg"></span>
+              <span class="absolute top-0 right-0 w-5 h-5 border-t-2 border-r-2 border-gold-300/75 rounded-tr-lg"></span>
+              <span class="absolute bottom-0 left-0 w-5 h-5 border-b-2 border-l-2 border-gold-300/75 rounded-bl-lg"></span>
+              <span class="absolute bottom-0 right-0 w-5 h-5 border-b-2 border-r-2 border-gold-300/75 rounded-br-lg"></span>
+            </div>
+
+            <!-- Insignia flotante inferior de estado / tipo de rostro -->
+            <div class="absolute bottom-3 left-3 right-3 z-20 flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-obsidian/80 backdrop-blur-md border border-white/12">
+              <div class="flex items-center gap-2 min-w-0">
+                <span id="status-dot" class="w-2 h-2 rounded-full bg-gold-300 shrink-0"></span>
+                <span id="face-shape-badge" class="text-[11px] font-semibold text-slate-200 truncate">Rostro Ovalado • Demo</span>
+              </div>
+              <button id="btn-change-photo-inline" type="button" class="text-[11px] font-bold text-gold-300 hover:text-gold-200 shrink-0 cursor-pointer">
+                Cambiar
+              </button>
+            </div>
+
+            <!-- Capa de escaneo durante análisis IA -->
+            <div id="scanning-overlay" class="hidden absolute inset-0 z-30 bg-obsidian/70 backdrop-blur-[3px] flex flex-col items-center justify-center p-4 text-center">
+              <div class="scan-beam"></div>
+              <div class="w-11 h-11 rounded-full border-2 border-gold-300/30 border-t-gold-300 animate-spin mb-3"></div>
+              <p class="text-xs font-bold uppercase tracking-[0.18em] text-gold-200">Analizando con IA</p>
+              <p class="text-[11px] text-slate-300 mt-1">Evaluando rostro, densidad y textura...</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- COLUMNA DERECHA: LÍNEA DE CABELLO + PUNTAJE GENERAL -->
+      <div class="order-3 lg:col-span-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3.5 sm:gap-4">
+
+        <!-- Tarjeta 4: Línea de Cabello -->
+        <div class="relative glass-card rounded-2xl p-4 sm:p-5">
+          <div class="hidden lg:flex items-center absolute top-1/2 -left-10 -translate-y-1/2 pointer-events-none">
+            <span class="w-8 h-[1.5px] bg-gradient-to-l from-gold-300/80 to-gold-300/15"></span>
+            <span class="w-2 h-2 rounded-full bg-gold-300 shadow-[0_0_8px_#E7CA94]"></span>
+          </div>
+
+          <div class="flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-xl bg-gold-400/12 border border-gold-300/25 flex items-center justify-center shrink-0">
+              <svg width="22" height="22" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="#E7CA94" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 13a7 7 0 0 1 14 0" />
+                <path d="M4 13c2-2 5-3 8-3s6 1 8 3" stroke-dasharray="2.5 2.5" />
+                <path d="M6 17c1.5 2 3.6 3 6 3s4.5-1 6-3" />
+              </svg>
+            </div>
+            <div class="min-w-0 flex-1">
+              <p class="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-400">Línea de Cabello</p>
+              <div class="flex items-baseline gap-1.5 mt-0.5">
+                <span id="metric-hairline-score" class="text-lg font-extrabold text-white">90</span>
+                <span class="text-gold-300">•</span>
+                <span id="metric-hairline-label" class="text-sm font-medium text-gold-200 truncate">Definida</span>
+              </div>
+            </div>
+          </div>
+          <div class="mt-3 h-1.5 w-full rounded-full bg-white/8 overflow-hidden">
+            <div id="metric-hairline-bar" class="h-full rounded-full bg-gradient-to-r from-gold-500 to-gold-200 transition-all duration-700" style="width: 90%;"></div>
+          </div>
+        </div>
+
+        <!-- Tarjeta 5: Puntaje General Circular -->
+        <div class="glass-card rounded-2xl p-5 sm:p-6 flex flex-col items-center justify-center text-center bg-gradient-to-b from-slatecard/90 to-[#1A132F]/85 border-gold-300/20">
+          <div class="relative w-32 h-32 sm:w-36 sm:h-36 flex items-center justify-center">
+            <svg width="144" height="144" viewBox="0 0 120 120" class="w-full h-full -rotate-90" aria-hidden="true">
+              <defs>
+                <linearGradient id="scoreRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#E7CA94" />
+                  <stop offset="55%" stop-color="#C4B5FD" />
+                  <stop offset="100%" stop-color="#8B5CF6" />
+                </linearGradient>
+              </defs>
+              <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="9" />
+              <circle id="overall-score-ring" cx="60" cy="60" r="50" fill="none" stroke="url(#scoreRingGrad)" stroke-width="9" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="31.4" style="transition: stroke-dashoffset 0.9s cubic-bezier(0.22, 1, 0.36, 1);" />
+            </svg>
+            <div class="absolute inset-0 flex flex-col items-center justify-center">
+              <span id="overall-score-value" class="text-4xl font-extrabold text-white tracking-tight">90</span>
+              <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-gold-300">de 100</span>
+            </div>
+          </div>
+
+          <h2 class="text-sm sm:text-base font-bold text-white mt-3">Puntaje General del Cabello</h2>
+          <p id="overall-score-caption" class="text-xs text-slate-300 mt-1">90 • Excelente Combinación</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PANEL DE MEJORES CORTES + CATÁLOGO MANUAL + BOTONES CTA              -->
+    <!-- =================================================================== -->
+    <section class="glass-card rounded-3xl p-4 sm:p-6 lg:p-7 border-gold-300/20">
+      <!-- Título de sección -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+        <div class="flex items-center justify-center sm:justify-start gap-2.5">
+          <svg width="16" height="16" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="#E7CA94" aria-hidden="true">
+            <path d="M12 2l2.1 6.3L20.5 10.5l-6.4 2.2L12 19l-2.1-6.3L3.5 10.5l6.4-2.2z" />
+          </svg>
+          <h2 class="text-base sm:text-xl font-bold text-white tracking-wide text-center sm:text-left">
+            Los Mejores Cortes de Cabello para Ti
+          </h2>
+          <svg width="16" height="16" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="#A78BFA" aria-hidden="true">
+            <path d="M12 2l2.1 6.3L20.5 10.5l-6.4 2.2L12 19l-2.1-6.3L3.5 10.5l6.4-2.2z" />
+          </svg>
+        </div>
+        <p class="text-xs text-slate-400 text-center sm:text-right">
+          Toca cualquier corte para ver la guía de barbería y probarlo con IA
+        </p>
+      </div>
+
+      <!-- Cuadrícula adaptable de 5 recomendaciones -->
+      <div id="recommendations-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 mb-6">
+        <!-- Renderizado dinámicamente -->
+      </div>
+
+      <!-- Catálogo Manual de Cortes para generar con IA -->
+      <div class="mb-6 p-4 sm:p-5 rounded-2xl bg-obsidian/70 border border-gold-400/25">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3.5">
+          <div class="min-w-0">
+            <div class="flex items-center flex-wrap gap-2">
+              <span class="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-gold-300">
+                <svg width="14" height="14" class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="#E7CA94" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="6" cy="6" r="3" />
+                  <circle cx="6" cy="18" r="3" />
+                  <line x1="20" y1="4" x2="8.12" y2="15.88" />
+                  <line x1="14.47" y1="14.48" x2="20" y2="20" />
+                </svg>
+                <span>Catálogo Manual de Cortes</span>
+              </span>
+              <span id="manual-cuts-count" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-gold-400/15 text-gold-200 border border-gold-300/30">50 estilos</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1">
+              Elige manualmente cualquier corte de la lista y pruébalo en tu foto con IA.
+            </p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full md:w-auto md:min-w-[420px]">
+            <div class="relative flex-1 min-w-0">
+              <label for="manual-cut-select" class="sr-only">Seleccionar corte manualmente</label>
+              <select id="manual-cut-select" class="w-full appearance-none pl-3.5 pr-9 py-3 rounded-xl bg-midnight border border-white/15 hover:border-gold-400/50 text-xs sm:text-sm font-medium text-white focus:outline-none focus:border-gold-400 transition cursor-pointer">
+                <!-- Opciones cargadas dinámicamente -->
+              </select>
+              <svg width="16" height="16" class="w-4 h-4 pointer-events-none absolute right-3 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="#E7CA94" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </div>
+
+            <button id="btn-generate-manual-cut" type="button" class="px-5 py-3 rounded-xl font-bold text-xs tracking-[0.1em] uppercase bg-amethyst-500/25 hover:bg-amethyst-500/35 border border-amethyst-400/50 text-amethyst-200 hover:text-white flex items-center justify-center gap-2 transition shrink-0 cursor-pointer">
+              <!-- Ícono máquina cortapelo (clipper) de barbería -->
+              <svg width="16" height="16" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="#C4B5FD" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="7" y="7" width="10" height="14" rx="3" />
+                <path d="M8 7V4h8v3" />
+                <line x1="10" y1="4" x2="10" y2="2.5" />
+                <line x1="12" y1="4" x2="12" y2="2.5" />
+                <line x1="14" y1="4" x2="14" y2="2.5" />
+                <circle cx="12" cy="13" r="1.4" />
+              </svg>
+              <span>Generar con IA</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Botones CTA principales -->
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
+        <button id="btn-find-best" type="button" class="btn-studio-cta px-6 sm:px-8 py-3.5 rounded-2xl text-xs sm:text-sm font-extrabold uppercase tracking-[0.12em] flex items-center justify-center gap-2.5 cursor-pointer">
+          <!-- Ícono tijeras de estilista -->
+          <svg width="17" height="17" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="6" cy="6" r="2.5" />
+            <circle cx="6" cy="18" r="2.5" />
+            <line x1="20" y1="4" x2="8" y2="16" />
+            <line x1="14" y1="14" x2="20" y2="20" />
+            <line x1="8" y1="8" x2="12" y2="12" />
+          </svg>
+          <span>Buscar Mi Mejor Corte de Cabello</span>
+          <svg width="16" height="16" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="9 18 15 12 9 6" />
+          </svg>
+        </button>
+
+        <button id="btn-next-cut-main" type="button" class="px-6 py-3.5 rounded-2xl text-xs sm:text-sm font-bold uppercase tracking-[0.1em] bg-white/5 hover:bg-gold-400/12 border border-gold-300/40 text-gold-200 hover:text-white flex items-center justify-center gap-2 transition cursor-pointer">
+          <!-- Ícono peine de barbería -->
+          <svg width="16" height="16" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="#E7CA94" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="4" y="4" width="4" height="16" rx="1.5" />
+            <line x1="8" y1="6.5" x2="18" y2="6.5" />
+            <line x1="8" y1="10" x2="18" y2="10" />
+            <line x1="8" y1="13.5" x2="18" y2="13.5" />
+            <line x1="8" y1="17" x2="18" y2="17" />
+          </svg>
+          <span>Ver otro corte</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: DETALLES DEL CORTE Y PROBADOR VIRTUAL CON IA                  -->
+  <!-- ===================================================================== -->
+  <div id="style-modal" class="hidden fixed inset-0 z-50 bg-obsidian/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-5">
+    <div class="glass-card w-full max-w-3xl max-h-[92dvh] rounded-3xl overflow-hidden flex flex-col border-gold-300/25 shadow-luxury">
+
+      <!-- Cabecera modal -->
+      <div class="px-5 py-4 border-b border-white/10 flex items-center justify-between gap-3 shrink-0 bg-midnight/80">
+        <div class="flex items-center gap-3 min-w-0">
+          <div id="style-modal-icon" class="w-10 h-10 rounded-xl bg-gold-400/15 border border-gold-300/30 flex items-center justify-center shrink-0"></div>
+          <div class="min-w-0">
+            <div class="flex items-center flex-wrap gap-1.5">
+              <span id="style-modal-match" class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-gold-400/20 text-gold-200 border border-gold-300/30">97% Compatible</span>
+              <span id="style-modal-maintenance" class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-white/8 text-slate-300">Mantenimiento Bajo</span>
+            </div>
+            <h3 id="style-modal-name" class="text-base sm:text-lg font-bold text-white truncate mt-0.5">Corto con Textura</h3>
+          </div>
+        </div>
+
+        <button id="btn-close-style-modal" type="button" class="p-2 rounded-xl bg-white/5 hover:bg-white/12 text-slate-300 hover:text-white transition cursor-pointer shrink-0" aria-label="Cerrar">
+          <svg width="18" height="18" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="#E2E8F0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Cuerpo desplazable del modal -->
+      <div class="p-5 overflow-y-auto custom-scroll grid grid-cols-1 md:grid-cols-2 gap-5">
+
+        <!-- Columna izquierda: Vista previa del probador virtual -->
+        <div class="flex flex-col gap-3">
+          <div class="relative w-full aspect-[4/5] rounded-2xl overflow-hidden bg-obsidian border border-white/12 flex items-center justify-center">
+            <img id="style-preview-img" src="" alt="Simulación de corte" class="hidden w-full h-full object-cover" />
+
+            <div id="style-preview-placeholder" class="p-6 text-center flex flex-col items-center justify-center">
+              <div class="w-14 h-14 rounded-2xl bg-gold-400/12 border border-gold-300/25 flex items-center justify-center mb-3">
+                <svg width="26" height="26" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="#E7CA94" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="3" />
+                  <circle cx="8.5" cy="8.5" r="1.5" />
+                  <polyline points="21 15 16 10 5 21" />
+                </svg>
+              </div>
+              <p class="text-sm font-semibold text-white">Sube tu foto para probarlo</p>
+              <p class="text-xs text-slate-400 mt-1">La IA simulará este corte respetando tus rasgos reales.</p>
+            </div>
+
+            <!-- Botón flotante Antes / Después -->
+            <button id="btn-toggle-before-after" type="button" class="hidden absolute bottom-3 left-3 px-3 py-1.5 rounded-xl bg-obsidian/85 hover:bg-obsidian border border-gold-300/35 text-[11px] font-bold text-gold-200 backdrop-blur-md inline-flex items-center gap-1.5 cursor-pointer">
+              <svg width="13" height="13" class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="#E7CA94" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <ellipse cx="12" cy="9" rx="5.5" ry="6.5" />
+                <path d="M12 15.5v5.5" />
+              </svg>
+              <span id="btn-toggle-before-after-text">Ver Original</span>
+            </button>
+
+            <!-- Cargando simulación IA -->
+            <div id="tryon-loading" class="hidden absolute inset-0 bg-obsidian/80 backdrop-blur-sm flex flex-col items-center justify-center p-5 text-center">
+              <div class="w-10 h-10 rounded-full border-2 border-amethyst-400/30 border-t-gold-300 animate-spin mb-3"></div>
+              <p class="text-xs font-bold uppercase tracking-widest text-gold-200">Generando simulación IA</p>
+              <p class="text-[11px] text-slate-300 mt-1">Adaptando textura, volumen y luz...</p>
+            </div>
+          </div>
+
+          <!-- Botón principal de generar simulación -->
+          <button id="btn-run-tryon" type="button" class="btn-gold w-full py-3 rounded-xl text-xs sm:text-sm font-extrabold uppercase tracking-[0.1em] flex items-center justify-center gap-2 cursor-pointer">
+            <!-- Ícono secador de peluquería -->
+            <svg width="17" height="17" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="#0B101D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 6a5 5 0 0 1 0 10H9l-5-2V8l5-2h9z" />
+              <path d="M13 16l-1.5 5H9l1.2-5" />
+              <circle cx="17.5" cy="11" r="1.4" />
+            </svg>
+            <span>Probar este corte con IA</span>
+          </button>
+
+          <!-- Barra de acciones del resultado (Compartir, Descargar, Comparar) -->
+          <div id="tryon-actions-bar" class="hidden grid grid-cols-3 gap-2">
+            <button id="btn-share-tryon" type="button" class="py-2.5 px-2 rounded-xl bg-white/6 hover:bg-white/12 border border-white/12 text-xs font-semibold text-white flex items-center justify-center gap-1.5 transition cursor-pointer">
+              <svg width="14" height="14" class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="#E7CA94" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="18" cy="5" r="3" />
+                <circle cx="6" cy="12" r="3" />
+                <circle cx="18" cy="19" r="3" />
+                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+              </svg>
+              <span>Compartir</span>
+            </button>
+
+            <button id="btn-download-tryon" type="button" class="py-2.5 px-2 rounded-xl bg-white/6 hover:bg-white/12 border border-white/12 text-xs font-semibold text-white flex items-center justify-center gap-1.5 transition cursor-pointer">
+              <svg width="14" height="14" class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="#E7CA94" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              <span>Descargar</span>
+            </button>
+
+            <button id="btn-send-to-compare" type="button" class="py-2.5 px-2 rounded-xl bg-amethyst-500/20 hover:bg-amethyst-500/30 border border-amethyst-400/40 text-xs font-semibold text-amethyst-200 flex items-center justify-center gap-1.5 transition cursor-pointer">
+              <svg width="14" height="14" class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="#C4B5FD" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <ellipse cx="12" cy="9" rx="5.5" ry="6.5" />
+                <path d="M12 15.5v5.5" />
+                <path d="M9.5 21h5" />
+              </svg>
+              <span>Comparar</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Columna derecha: Personalización + Guía de Barbería -->
+        <div class="flex flex-col justify-between gap-4">
+          <div class="space-y-4">
+            <!-- Por qué te favorece -->
+            <div class="p-4 rounded-2xl bg-white/4 border border-white/8">
+              <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-gold-300 mb-1.5">Por qué te favorece</p>
+              <p id="style-modal-reason" class="text-xs sm:text-sm text-slate-200 leading-relaxed"></p>
+            </div>
+
+            <!-- Personalización de Color y Barba -->
+            <div class="p-4 rounded-2xl bg-white/4 border border-white/8 space-y-3">
+              <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-amethyst-300">Personalizar Simulación IA</p>
+
+              <div>
+                <label for="select-hair-color" class="block text-xs text-slate-300 font-medium mb-1">Color de Cabello (Tinte IA)</label>
+                <select id="select-hair-color" class="w-full px-3 py-2.5 rounded-xl bg-midnight border border-white/15 text-xs sm:text-sm text-white focus:outline-none focus:border-gold-400 cursor-pointer">
+                  <option value="mantener color natural">Mantener mi color natural</option>
+                  <option value="negro azabache profundo">Negro Azabache</option>
+                  <option value="castaño chocolate cálido">Castaño Chocolate</option>
+                  <option value="castaño ceniza claro">Castaño Ceniza</option>
+                  <option value="rubio ceniza natural">Rubio Ceniza</option>
+                  <option value="rubio platino elegante">Rubio Platino</option>
+                  <option value="cobrizo elegante">Cobrizo Elegante</option>
+                  <option value="gris plata moderno">Gris Plata</option>
+                  <option value="borgoña oscuro sofisticado">Borgoña Oscuro</option>
+                </select>
+              </div>
+
+              <div id="beard-selector-wrapper">
+                <label for="select-beard-style" class="block text-xs text-slate-300 font-medium mb-1">Estilo de Barba</label>
+                <select id="select-beard-style" class="w-full px-3 py-2.5 rounded-xl bg-midnight border border-white/15 text-xs sm:text-sm text-white focus:outline-none focus:border-gold-400 cursor-pointer">
+                  <option value="mantener actual">Mantener barba actual</option>
+                  <option value="afeitado completamente limpio">Afeitado limpio</option>
+                  <option value="barba corta de 3 días bien perfilada">Barba de 3 días</option>
+                  <option value="barba corta ejecutiva degradada">Barba corta perfilada</option>
+                  <option value="barba completa cuidada y elegante">Barba completa elegante</option>
+                  <option value="candado moderno definido">Candado moderno</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Guía para el barbero / estilista -->
+            <div class="p-4 rounded-2xl bg-obsidian/75 border border-gold-400/20">
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-gold-300">Cómo pedirlo en la barbería</p>
+                <button id="btn-copy-barber-guide" type="button" class="text-[11px] font-semibold text-gold-200 hover:text-white flex items-center gap-1 cursor-pointer">
+                  <svg width="13" height="13" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="#E7CA94" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                  </svg>
+                  <span>Copiar</span>
+                </button>
+              </div>
+              <p id="style-modal-barber" class="text-xs sm:text-sm text-slate-300 leading-relaxed"></p>
+            </div>
+          </div>
+
+          <!-- Botón Ver otro corte dentro del modal -->
+          <button id="btn-next-cut-modal" type="button" class="w-full py-3 rounded-xl bg-white/6 hover:bg-gold-400/12 border border-gold-300/35 text-xs font-bold uppercase tracking-[0.1em] text-gold-200 flex items-center justify-center gap-2 transition cursor-pointer">
+            <!-- Ícono peine de barbería -->
+            <svg width="16" height="16" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="#E7CA94" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="4" y="4" width="4" height="16" rx="1.5" />
+              <line x1="8" y1="6.5" x2="18" y2="6.5" />
+              <line x1="8" y1="10" x2="18" y2="10" />
+              <line x1="8" y1="13.5" x2="18" y2="13.5" />
+              <line x1="8" y1="17" x2="18" y2="17" />
+            </svg>
+            <span id="btn-next-cut-modal-label">Ver otro corte (1/5)</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: CÁMARA EN VIVO                                                -->
+  <!-- ===================================================================== -->
+  <div id="camera-modal" class="hidden fixed inset-0 z-50 bg-obsidian/90 backdrop-blur-md flex items-center justify-center p-3 sm:p-5">
+    <div class="glass-card w-full max-w-md max-h-[92dvh] rounded-3xl overflow-hidden flex flex-col border-gold-300/25">
+      <div class="px-5 py-4 border-b border-white/10 flex items-center justify-between">
+        <h3 class="text-sm sm:text-base font-bold text-white">Tomar Selfie de Análisis</h3>
+        <button id="btn-close-camera" type="button" class="p-2 rounded-xl bg-white/5 hover:bg-white/12 text-slate-300 cursor-pointer" aria-label="Cerrar cámara">
+          <svg width="18" height="18" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="#E2E8F0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-4 flex flex-col items-center gap-4 overflow-y-auto custom-scroll">
+        <div class="relative w-full aspect-[3/4] rounded-2xl overflow-hidden bg-black border border-white/15">
+          <video id="camera-video" autoplay playsinline class="w-full h-full object-cover scale-x-[-1]"></video>
+          <!-- Guía ovalada facial -->
+          <div class="pointer-events-none absolute inset-0 flex items-center justify-center">
+            <div class="w-[62%] h-[68%] rounded-full border-2 border-dashed border-gold-300/70 shadow-[0_0_0_9999px_rgba(7,11,20,0.45)]"></div>
+          </div>
+        </div>
+        <p class="text-xs text-slate-300 text-center">Centra tu rostro con buena iluminación frontal.</p>
+        <button id="btn-capture-photo" type="button" class="btn-gold w-full py-3.5 rounded-2xl text-xs sm:text-sm font-extrabold uppercase tracking-[0.12em] flex items-center justify-center gap-2 cursor-pointer">
+          <svg width="17" height="17" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="#0B101D" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <circle cx="12" cy="12" r="3" />
+          </svg>
+          <span>Capturar y Analizar</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 3: COMPARADOR LADO A LADO (A vs B)                               -->
+  <!-- ===================================================================== -->
+  <div id="compare-modal" class="hidden fixed inset-0 z-50 bg-obsidian/88 backdrop-blur-md flex items-center justify-center p-3 sm:p-5">
+    <div class="glass-card w-full max-w-3xl max-h-[92dvh] rounded-3xl overflow-hidden flex flex-col border-amethyst-400/30">
+      <div class="px-5 py-4 border-b border-white/10 flex items-center justify-between bg-midnight/80">
+        <div>
+          <h3 class="text-sm sm:text-base font-bold text-white">Comparador Lado a Lado (A vs B)</h3>
+          <p class="text-[11px] text-slate-400">Compara tu foto original con cualquier corte simulado.</p>
+        </div>
+        <button id="btn-close-compare" type="button" class="p-2 rounded-xl bg-white/5 hover:bg-white/12 text-slate-300 cursor-pointer" aria-label="Cerrar comparador">
+          <svg width="18" height="18" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="#E2E8F0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-5 overflow-y-auto custom-scroll space-y-4">
+        <div id="compare-empty-state" class="hidden py-10 text-center">
+          <p class="text-sm font-semibold text-white">Aún no tienes simulaciones para comparar</p>
+          <p class="text-xs text-slate-400 mt-1">Sube una foto y genera al menos un corte en el probador virtual.</p>
+        </div>
+
+        <div id="compare-content" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Lado A -->
+            <div class="space-y-2">
+              <label for="compare-select-a" class="block text-[11px] font-bold uppercase tracking-wider text-gold-300">Opción A</label>
+              <select id="compare-select-a" class="w-full px-3 py-2 rounded-xl bg-midnight border border-white/15 text-xs text-white cursor-pointer"></select>
+              <div class="aspect-[4/5] rounded-2xl overflow-hidden bg-obsidian border border-white/10">
+                <img id="compare-img-a" src="" alt="Opción A" class="w-full h-full object-cover" />
+              </div>
+            </div>
+
+            <!-- Lado B -->
+            <div class="space-y-2">
+              <label for="compare-select-b" class="block text-[11px] font-bold uppercase tracking-wider text-amethyst-300">Opción B</label>
+              <select id="compare-select-b" class="w-full px-3 py-2 rounded-xl bg-midnight border border-white/15 text-xs text-white cursor-pointer"></select>
+              <div class="aspect-[4/5] rounded-2xl overflow-hidden bg-obsidian border border-white/10">
+                <img id="compare-img-b" src="" alt="Opción B" class="w-full h-full object-cover" />
+              </div>
+            </div>
+          </div>
+
+          <button id="btn-download-compare" type="button" class="btn-gold w-full py-3 rounded-xl text-xs font-extrabold uppercase tracking-[0.1em] flex items-center justify-center gap-2 cursor-pointer">
+            <svg width="15" height="15" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="#0B101D" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            <span>Descargar Comparativa A vs B</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 4: AJUSTES DE CLAVE API (PARA APK / USO STANDALONE)              -->
+  <!-- ===================================================================== -->
+  <div id="settings-modal" class="hidden fixed inset-0 z-50 bg-obsidian/88 backdrop-blur-md flex items-center justify-center p-3 sm:p-5">
+    <div class="glass-card w-full max-w-md max-h-[92dvh] rounded-3xl overflow-hidden flex flex-col border-gold-300/25">
+      <div class="px-5 py-4 border-b border-white/10 flex items-center justify-between bg-midnight/80">
+        <h3 class="text-sm sm:text-base font-bold text-white">Ajustes de Inteligencia Artificial</h3>
+        <button id="btn-close-settings" type="button" class="p-2 rounded-xl bg-white/5 hover:bg-white/12 text-slate-300 cursor-pointer" aria-label="Cerrar ajustes">
+          <svg width="18" height="18" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="#E2E8F0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-5 space-y-4 overflow-y-auto custom-scroll">
+        <p class="text-xs text-slate-300 leading-relaxed">
+          Si estás usando esta app desde un archivo <strong>.apk</strong> en tu celular, pega aquí tu clave de API de Google Gemini (disponible gratis en <span class="text-gold-300">aistudio.google.com</span>). En vista previa puedes dejarlo vacío.
+        </p>
+
+        <div>
+          <label for="input-api-key" class="block text-xs font-semibold text-gold-200 mb-1.5">Clave API de Gemini (opcional)</label>
+          <input id="input-api-key" type="password" placeholder="AIzaSy..." class="w-full px-3.5 py-2.5 rounded-xl bg-midnight border border-white/15 text-xs sm:text-sm text-white focus:outline-none focus:border-gold-400" />
+        </div>
+
+        <div class="flex items-center gap-2.5">
+          <button id="btn-save-api-key" type="button" class="btn-gold flex-1 py-2.5 rounded-xl text-xs font-extrabold uppercase tracking-wider cursor-pointer">
+            Guardar Clave
+          </button>
+          <button id="btn-clear-api-key" type="button" class="px-4 py-2.5 rounded-xl bg-white/6 hover:bg-rose-500/20 border border-white/12 hover:border-rose-400/40 text-xs font-semibold text-slate-200 cursor-pointer">
+            Borrar
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- CONTENEDOR DE NOTIFICACIONES (TOAST)                                   -->
+  <!-- ===================================================================== -->
+  <div id="toast-container" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-[60] flex flex-col gap-2 w-[92vw] max-w-md pointer-events-none"></div>
+
+  <!-- ===================================================================== -->
+  <!-- LÓGICA DE LA APLICACIÓN                                                -->
+  <!-- ===================================================================== -->
+  <script>
+    // =========================================================================
+    // 1. CATÁLOGOS Y DATOS INICIALES
+    // =========================================================================
+    const DEFAULT_RECOMMENDATIONS = {
+      masculino: [
+        { name: "Corto con Textura", match: 97, maintenance: "Bajo", icon: "crop", reason: "Aporta volumen natural en la coronilla, estiliza los laterales y armoniza las proporciones del rostro.", barberGuide: "Pide laterales en degradado medio (#1 a #2), parte superior de 4-5 cm texturizada con tijera de entresacar y flequillo ligero hacia adelante." },
+        { name: "Raya al Lado Ondulado", match: 94, maintenance: "Medio", icon: "sidepart", reason: "Aprovecha la onda natural con un aire clásico y sofisticado ideal para entorno ejecutivo o casual.", barberGuide: "Solicita laterales rebajados a tijera sin rapar al cero, 7-8 cm arriba y una raya lateral natural sin marcar con navaja." },
+        { name: "Tupé Despeinado", match: 91, maintenance: "Medio", icon: "quiff", reason: "Crea altura frontal que alarga sutilmente el rostro manteniendo un acabado fresco y moderno.", barberGuide: "Pide un Taper Fade suave en patillas y nuca, dejando 7-9 cm en el frente con capas para dar ligereza." },
+        { name: "Mullet Moderno", match: 89, maintenance: "Medio", icon: "mullet", reason: "Combina limpieza sobre las orejas con movimiento dinámico en la nuca para un look actual con carácter.", barberGuide: "Solicita degradado suave alrededor de las orejas, coronilla texturizada y nuca ligeramente más larga desfilada." },
+        { name: "Rapado con Degradado", match: 85, maintenance: "Muy Bajo", icon: "buzz", reason: "Resalta la estructura ósea y la mandíbula con una estética minimalista de cero esfuerzo diario.", barberGuide: "Pide máquina #3 o #4 pareja arriba y Skin Fade medio en los laterales con contornos frontales limpios." }
+      ],
+      femenino: [
+        { name: "Bob Francés Texturizado", match: 96, maintenance: "Medio", icon: "bob", reason: "Enmarca pómulos y mandíbula con elegancia atemporal y aporta movimiento ligero.", barberGuide: "Pide un corte Bob a la altura de la mandíbula con puntas suavemente desfiladas y flequillo ligero." },
+        { name: "Corte Mariposa (Capas)", match: 94, maintenance: "Medio", icon: "longlayers", reason: "Crea volumen espectacular alrededor del rostro conservando la longitud general de la melena.", barberGuide: "Solicita capas frontales escaladas desde el mentón conectadas con capas largas envolventes." },
+        { name: "Long Bob Ondulado", match: 92, maintenance: "Bajo", icon: "sidepart", reason: "Largo sumamente versátil sobre los hombros que estiliza el cuello y se peina rápido.", barberGuide: "Pide un corte recto justo a la clavícula con capas internas sutiles para dar caída natural." },
+        { name: "Pixie Elegante", match: 88, maintenance: "Bajo", icon: "crop", reason: "Destaca la mirada y los pómulos con un estilo sofisticado, fresco y muy práctico.", barberGuide: "Solicita nuca y laterales pulidos a tijera con volumen suave arriba y flequillo ladeado." },
+        { name: "Wolf Cut Femenino", match: 86, maintenance: "Medio", icon: "mullet", reason: "Aporta dinamismo y textura moderna en cabello ondulado o con volumen medio.", barberGuide: "Pide capas escaladas desde la coronilla con flequillo cortina abierto integrado." }
+      ],
+      unisex: [
+        { name: "Crop Texturizado", match: 96, maintenance: "Bajo", icon: "crop", reason: "Equilibrado, limpio y sumamente fácil de adaptar a cualquier textura natural.", barberGuide: "Pide laterales prolijos a tijera o máquina suave y parte superior con capas texturizadas." },
+        { name: "Media Melena en Capas", match: 93, maintenance: "Medio", icon: "bob", reason: "Permite llevar el cabello suelto, con raya al medio o recogido con caída fluida.", barberGuide: "Solicita largo a la mandíbula o cuello con capas ligeras para equilibrar el volumen." },
+        { name: "Wolf Cut Suave", match: 91, maintenance: "Medio", icon: "mullet", reason: "Silueta contemporánea con volumen superior y contornos suaves alrededor del rostro.", barberGuide: "Pide capas degradadas de arriba hacia abajo con flequillo abierto ligero." },
+        { name: "Raya al Medio Relajada", match: 89, maintenance: "Medio", icon: "sidepart", reason: "Suaviza rasgos angulosos con un aire editorial natural sin rigidez.", barberGuide: "Solicita melena corta a tijera (10-14 cm) con capas internas y raya natural al centro." },
+        { name: "Buzz Cut Minimalista", match: 84, maintenance: "Muy Bajo", icon: "buzz", reason: "Estética audaz y minimalista que destaca las facciones sin mantenimiento diario.", barberGuide: "Pide máquina #3 uniforme con contornos bien perfilados." }
+      ]
+    };
+
+    const MANUAL_CUTS_CATALOG = {
+      masculino: [
+        { id: "m-01", name: "Low Fade Texturizado", maintenance: "Bajo", icon: "crop", reason: "Degradado bajo limpio que mantiene volumen y textura natural arriba.", barberGuide: "Pide un Low Fade suave cerca de las orejas y textura a tijera arriba (4-5 cm)." },
+        { id: "m-02", name: "Mid Fade Clásico", maintenance: "Bajo", icon: "crop", reason: "Equilibrio ideal entre frescura lateral y versatilidad superior.", barberGuide: "Solicita degradado medio (#0.5 a #2) en los lados y 5-6 cm en la coronilla." },
+        { id: "m-03", name: "High Fade con Flequillo Corto", maintenance: "Bajo", icon: "crop", reason: "Estilo marcado y moderno que estiliza el rostro.", barberGuide: "Pide un High Fade alto pulido y flequillo frontal corto texturizado." },
+        { id: "m-04", name: "Skin Fade (Degradado a Cero)", maintenance: "Medio", icon: "buzz", reason: "Acabado ultralimpo desde la piel que resalta las facciones.", barberGuide: "Solicita degradado a navaja o shaver desde abajo conectado con volumen arriba." },
+        { id: "m-05", name: "Drop Fade Curvo", maintenance: "Medio", icon: "crop", reason: "Sigue la curva natural del cráneo bajando detrás de la oreja.", barberGuide: "Pide un Drop Fade que caiga detrás de las orejas preservando densidad en la nuca." },
+        { id: "m-06", name: "Taper Fade Natural", maintenance: "Bajo", icon: "sidepart", reason: "Mantiene densidad lateral limpiando únicamente patillas y nuca.", barberGuide: "Pide un Taper Fade en patillas y nuca conservando el largo natural en los lados." },
+        { id: "m-07", name: "Low Taper Fade", maintenance: "Bajo", icon: "sidepart", reason: "Elegante y discreto, ideal para cabello medio o largo.", barberGuide: "Solicita rebaje degradado solo en la base de patillas y contorno de nuca." },
+        { id: "m-08", name: "Burst Fade Moderno", maintenance: "Medio", icon: "mullet", reason: "Degradado semicircular detrás de la oreja con aire audaz.", barberGuide: "Pide un Burst Fade rodeando las orejas con textura arriba y caída ligera atrás." },
+        { id: "m-09", name: "Temple Fade (Temp Fade)", maintenance: "Bajo", icon: "crop", reason: "Resalta las sienes con un degradado corto y preciso.", barberGuide: "Solicita degradado localizado en las sienes y contornos frontales definidos." },
+        { id: "m-10", name: "Shadow Fade Suave", maintenance: "Bajo", icon: "crop", reason: "Transición sutil sin llegar a piel, muy elegante y sobrio.", barberGuide: "Pide degradado suave empezando con máquina #1 sin marcar líneas bruscas." },
+        { id: "m-11", name: "French Crop", maintenance: "Muy Bajo", icon: "crop", reason: "Corte europeo minimalista con flequillo recto o desfilado.", barberGuide: "Pide laterales en Taper o Skin Fade y parte superior corta hacia adelante." },
+        { id: "m-12", name: "Textured Crop Desfilado", maintenance: "Bajo", icon: "crop", reason: "Aporta movimiento y volumen incluso en cabello fino.", barberGuide: "Solicita laterales degradados y coronilla muy texturizada con tijera dentada." },
+        { id: "m-13", name: "Corte César Clásico", maintenance: "Muy Bajo", icon: "buzz", reason: "Clásico, masculino y excelente para disimular entradas.", barberGuide: "Pide largo parejo corto (2-3 cm) peinado hacia adelante con flequillo recto." },
+        { id: "m-14", name: "Buzz Cut con Skin Fade", maintenance: "Muy Bajo", icon: "buzz", reason: "Minimalista, fresco y con contornos geométricos definidos.", barberGuide: "Pide máquina #2 o #3 arriba y degradado a cero en los laterales." },
+        { id: "m-15", name: "Buzz Cut Uniforme", maintenance: "Muy Bajo", icon: "buzz", reason: "Estética limpia de cero esfuerzo diario.", barberGuide: "Solicita máquina #2 o #3 uniforme en toda la cabeza con contornos perfilados." },
+        { id: "m-16", name: "Crew Cut Militar", maintenance: "Muy Bajo", icon: "buzz", reason: "Limpio, estructurado y favorecedor para rostros ovalados o cuadrados.", barberGuide: "Pide laterales muy cortos (#1) y frente ligeramente más largo (2-3 cm)." },
+        { id: "m-17", name: "Ivy League Ejecutivo", maintenance: "Bajo", icon: "sidepart", reason: "Sofisticado y versátil, permite peinar con raya lateral discreta.", barberGuide: "Solicita corte a tijera en lados (2 cm) y 4-5 cm en el frente para peinar de lado." },
+        { id: "m-18", name: "Pompadour Moderno", maintenance: "Alto", icon: "quiff", reason: "Aporta gran elegancia y altura frontal con contraste lateral.", barberGuide: "Pide laterales en Mid Fade y 9-10 cm arriba peinados hacia atrás con volumen." },
+        { id: "m-19", name: "Pompadour Clásico", maintenance: "Alto", icon: "quiff", reason: "Estilo atemporal con laterales pulidos a tijera y tupé estructurado.", barberGuide: "Solicita laterales largos rebajados a tijera y 10 cm arriba con volumen frontal." },
+        { id: "m-20", name: "Quiff Texturizado (Tupé)", maintenance: "Medio", icon: "quiff", reason: "Eleva la zona frontal de forma natural y juvenil.", barberGuide: "Pide Taper Fade lateral y 7-8 cm arriba con capas para levantar el frente." },
+        { id: "m-21", name: "Tupé Despeinado (Messy Quiff)", maintenance: "Medio", icon: "quiff", reason: "Fresco, moderno y con acabado desenfadado de alto impacto.", barberGuide: "Solicita degradado suave en lados y parte superior desfilada con movimiento." },
+        { id: "m-22", name: "Slick Back (Hacia Atrás)", maintenance: "Medio", icon: "sidepart", reason: "Acabado pulido y ejecutivo que proyecta seguridad.", barberGuide: "Pide largo uniforme arriba (10-12 cm) conectado con laterales a tijera." },
+        { id: "m-23", name: "Slick Back Undercut", maintenance: "Medio", icon: "quiff", reason: "Contraste definido entre laterales cortos y peinado hacia atrás.", barberGuide: "Solicita laterales desconectados (#1.5) y 12 cm arriba para peinar atrás." },
+        { id: "m-24", name: "Side Part Clásico (Raya al Lado)", maintenance: "Medio", icon: "sidepart", reason: "Elegancia clásica adaptable a cualquier ocasión.", barberGuide: "Pide corte a tijera degradado en lados, 7 cm arriba y raya lateral natural." },
+        { id: "m-25", name: "Side Part Moderno con Fade", maintenance: "Medio", icon: "sidepart", reason: "Fusión moderna de raya lateral con degradado limpio.", barberGuide: "Solicita Mid Fade lateral, 7 cm arriba y raya lateral ligeramente definida." },
+        { id: "m-26", name: "Hard Part (Raya Marcada)", maintenance: "Medio", icon: "sidepart", reason: "Define geométricamente la partición con gran presencia.", barberGuide: "Pide Fade en los lados y una línea fina marcada a navaja en la raya." },
+        { id: "m-27", name: "Comb Over Elegante", maintenance: "Medio", icon: "sidepart", reason: "Versátil y pulido, ideal para disimular densidad media.", barberGuide: "Solicita laterales cortos en degradado y parte superior larga peinada a un lado." },
+        { id: "m-28", name: "Undercut Desconectado", maintenance: "Medio", icon: "quiff", reason: "Gran contraste visual entre lados cortos y coronilla larga.", barberGuide: "Pide laterales rapados (#1 o #2) sin conectar con los 9-11 cm superiores." },
+        { id: "m-29", name: "Undercut Clásico", maintenance: "Medio", icon: "sidepart", reason: "Limpio en los lados con transición discreta hacia arriba.", barberGuide: "Solicita laterales parejos al #2 y parte superior media moldeable." },
+        { id: "m-30", name: "Mullet Moderno Texturizado", maintenance: "Medio", icon: "mullet", reason: "Tendencia actual con laterales limpios y movimiento en la nuca.", barberGuide: "Pide degradado sobre las orejas, coronilla texturizada y nuca larga desfilada." },
+        { id: "m-31", name: "Baby Mullet", maintenance: "Bajo", icon: "mullet", reason: "Versión corta y sutil del mullet, fácil de llevar a diario.", barberGuide: "Solicita laterales cortos, arriba texturizado y nuca ligeramente más larga." },
+        { id: "m-32", name: "Mullet con Burst Fade", maintenance: "Medio", icon: "mullet", reason: "Combina el degradado radial en orejas con nuca con caída.", barberGuide: "Pide Burst Fade alrededor de la oreja manteniendo volumen atrás y arriba." },
+        { id: "m-33", name: "Mohawk Moderno", maintenance: "Medio", icon: "quiff", reason: "Estilo audaz con cresta texturizada y laterales limpios.", barberGuide: "Solicita laterales en Fade alto dejando una franja central con textura." },
+        { id: "m-34", name: "Faux Hawk con Fade", maintenance: "Medio", icon: "quiff", reason: "Versión elegante del mohicano sin rapar los lados por completo.", barberGuide: "Pide Taper Fade lateral y centro más largo peinado hacia arriba y el medio." },
+        { id: "m-35", name: "Spiky Hair Texturizado", maintenance: "Bajo", icon: "crop", reason: "Juvenil, dinámico y perfecto para cabello liso o grueso.", barberGuide: "Solicita laterales cortos y parte superior en puntas irregulares a tijera." },
+        { id: "m-36", name: "Cortina / Middle Part (90s)", maintenance: "Medio", icon: "sidepart", reason: "Raya al medio con caída relajada que suaviza facciones.", barberGuide: "Pide melena corta a tijera (10-14 cm arriba) en capas con raya al centro." },
+        { id: "m-37", name: "Bro Flow (Media Melena)", maintenance: "Medio", icon: "longlayers", reason: "Largo medio natural peinado hacia atrás con aire sofisticado.", barberGuide: "Solicita corte completo a tijera en capas largas respetando la caída natural." },
+        { id: "m-38", name: "Surfer Hair (Surfista)", maintenance: "Bajo", icon: "longlayers", reason: "Desenfadado y con movimiento natural para ondas o rizos suaves.", barberGuide: "Pide capas desfiladas a la altura del cuello manteniendo textura ligera." },
+        { id: "m-39", name: "Wolf Cut Masculino", maintenance: "Medio", icon: "mullet", reason: "Capas marcadas con volumen superior y contornos modernos.", barberGuide: "Solicita capas escaladas en coronilla, patillas finas y nuca desfilada." },
+        { id: "m-40", name: "Shaggy Masculino en Capas", maintenance: "Bajo", icon: "mullet", reason: "Textura desenfadada que aligera el volumen en cabello abundante.", barberGuide: "Pide capas irregulares a tijera o navaja por toda la cabeza." },
+        { id: "m-41", name: "Rizos con Taper Fade", maintenance: "Medio", icon: "crop", reason: "Destaca los rizos naturales manteniendo patillas y nuca limpias.", barberGuide: "Solicita Taper Fade en sienes y nuca conservando rizos con volumen arriba." },
+        { id: "m-42", name: "Curly Top con Mid Fade", maintenance: "Medio", icon: "crop", reason: "Contraste limpio que da protagonismo a los rizos superiores.", barberGuide: "Pide Mid Fade en los lados y forma redondeada en los rizos superiores." },
+        { id: "m-43", name: "Afro Corto Perfilado", maintenance: "Bajo", icon: "buzz", reason: "Limpio, geométrico y con contornos frontales impecables.", barberGuide: "Solicita largo parejo corto con esponja o peine y contorno frontal marcado." },
+        { id: "m-44", name: "Flat Top Clásico", maintenance: "Medio", icon: "quiff", reason: "Silueta arquitectónica retro con gran personalidad.", barberGuide: "Pide laterales en Fade alto y parte superior cortada completamente plana." },
+        { id: "m-45", name: "High Top Fade", maintenance: "Medio", icon: "quiff", reason: "Alarga el rostro destacando el volumen vertical superior.", barberGuide: "Solicita laterales degradados a cero y bloque superior alto bien perfilado." },
+        { id: "m-46", name: "Man Bun con Undercut", maintenance: "Medio", icon: "longlayers", reason: "Práctico y moderno, combina melena recogida con lados frescos.", barberGuide: "Pide laterales cortos en Undercut manteniendo la zona superior larga para recoger." },
+        { id: "m-47", name: "Top Knot (Moño Alto)", maintenance: "Medio", icon: "quiff", reason: "Estilo contemporáneo de alto impacto visual.", barberGuide: "Solicita degradado en los lados y melena superior larga para atar en coronilla." },
+        { id: "m-48", name: "Melena Larga en Capas", maintenance: "Medio", icon: "longlayers", reason: "Caída fluida y elegante que evita el efecto bloque.", barberGuide: "Pide puntas saneadas y capas largas sutiles para dar movimiento." },
+        { id: "m-49", name: "Edgar Cut Moderno", maintenance: "Bajo", icon: "crop", reason: "Flequillo recto geométrico con degradado alto muy actual.", barberGuide: "Solicita High Skin Fade lateral y flequillo frontal totalmente recto." },
+        { id: "m-50", name: "Mod Cut Británico", maintenance: "Medio", icon: "bob", reason: "Estética indie con patillas marcadas y capas texturizadas.", barberGuide: "Pide corte a tijera con volumen en coronilla, flequillo desfilado y patillas largas." }
+      ],
+      femenino: [
+        { id: "f-01", name: "Bob Francés (French Bob)", maintenance: "Medio", icon: "bob", reason: "Sofisticado y chic a la altura de la mandíbula con aire parisino.", barberGuide: "Pide un Bob corto a la mandíbula con puntas ligeras y flequillo suave." },
+        { id: "f-02", name: "Blunt Bob (Bob Recto)", maintenance: "Bajo", icon: "bob", reason: "Líneas limpias que aumentan visualmente la densidad del cabello fino.", barberGuide: "Solicita un corte totalmente recto sin capas por debajo de la mandíbula." },
+        { id: "f-03", name: "Long Bob Ondulado (Lob)", maintenance: "Bajo", icon: "sidepart", reason: "Versátil, elegante y fácil de peinar liso o con ondas.", barberGuide: "Pide un Long Bob justo sobre los hombros con capas largas muy sutiles." },
+        { id: "f-04", name: "Bob Asimétrico", maintenance: "Medio", icon: "bob", reason: "Estiliza el rostro con un lado sutilmente más largo.", barberGuide: "Solicita nuca ligeramente más corta con caída progresiva asimétrica al frente." },
+        { id: "f-05", name: "Bob Invertido (A-Line Bob)", maintenance: "Medio", icon: "bob", reason: "Aporta volumen en la nuca y alarga visualmente el cuello.", barberGuide: "Pide nuca graduada con capas cortas y mechones delanteros más largos." },
+        { id: "f-06", name: "Bob Italiano con Volumen", maintenance: "Medio", icon: "bob", reason: "Acabado glamuroso con puntas densas y movimiento envolvente.", barberGuide: "Solicita Bob al mentón con capas internas discretas para dar cuerpo." },
+        { id: "f-07", name: "Micro Bob", maintenance: "Medio", icon: "bob", reason: "Audaz y editorial, destaca pómulos y mandíbula.", barberGuide: "Pide un corte recto a la altura de los pómulos o lóbulo de la oreja." },
+        { id: "f-08", name: "Bob en Capas Suaves", maintenance: "Bajo", icon: "bob", reason: "Aligera el peso en cabellos gruesos u ondulados.", barberGuide: "Solicita Bob medio con capas suaves que aporten soltura." },
+        { id: "f-09", name: "Clavicut Recto Elegante", maintenance: "Bajo", icon: "bob", reason: "Largo exacto a la clavícula que luce pulido siempre.", barberGuide: "Pide corte recto a la altura de la clavícula con ligera inclinación frontal." },
+        { id: "f-10", name: "Clavicut Desfilado", maintenance: "Bajo", icon: "bob", reason: "Suaviza rasgos angulosos con puntas ligeras.", barberGuide: "Solicita largo a la clavícula con desfilado suave alrededor del rostro." },
+        { id: "f-11", name: "Butterfly Cut (Corte Mariposa)", maintenance: "Medio", icon: "longlayers", reason: "Capas largas envolventes con gran volumen sin perder largo.", barberGuide: "Pide capas frontales escaladas desde el mentón conectadas con capas largas." },
+        { id: "f-12", name: "Wolf Cut Femenino", maintenance: "Medio", icon: "mullet", reason: "Volumen dinámico en coronilla y puntas desfiladas modernas.", barberGuide: "Solicita capas marcadas desde arriba con flequillo cortina integrado." },
+        { id: "f-13", name: "Soft Wolf Cut", maintenance: "Medio", icon: "mullet", reason: "Versión más sutil y femenina del Wolf Cut.", barberGuide: "Pide capas degradadas suaves sin desconectar demasiado las puntas." },
+        { id: "f-14", name: "Hush Cut Coreano", maintenance: "Bajo", icon: "longlayers", reason: "Ultraligero y etéreo, enmarca suavemente el rostro.", barberGuide: "Solicita capas muy ligeras y desfiladas con flequillo transparente." },
+        { id: "f-15", name: "Kitty Cut (Capas Suaves)", maintenance: "Bajo", icon: "longlayers", reason: "Elegante y estructurado con capas largas que abrazan la mandíbula.", barberGuide: "Pide largo medio-largo con capas sutiles escaladas desde los pómulos." },
+        { id: "f-16", name: "Jellyfish Cut Moderno", maintenance: "Alto", icon: "bob", reason: "Look vanguardista que combina bob superior con largo inferior.", barberGuide: "Solicita capa superior redondeada tipo bob manteniendo la parte trasera larga." },
+        { id: "f-17", name: "Pixie Texturizado", maintenance: "Bajo", icon: "crop", reason: "Fresco y favorecedor para destacar ojos y pómulos.", barberGuide: "Pide nuca y laterales pulidos a tijera con volumen ligero arriba." },
+        { id: "f-18", name: "Pixie Clásico Pulido", maintenance: "Bajo", icon: "crop", reason: "Minimalista, refinado y atemporal.", barberGuide: "Solicita corte corto limpio pegado a los laterales con flequillo corto." },
+        { id: "f-19", name: "Pixie Largo con Flequillo", maintenance: "Medio", icon: "sidepart", reason: "Transición suave y versátil con mechones frontales largos.", barberGuide: "Pide nuca corta y parte superior más larga peinada hacia un lado." },
+        { id: "f-20", name: "Bixie (Bob + Pixie)", maintenance: "Medio", icon: "crop", reason: "Combina la frescura del pixie con la suavidad del bob.", barberGuide: "Solicita corte corto en capas suaves con patillas largas y nuca desfilada." },
+        { id: "f-21", name: "Mixie (Pixie + Mullet)", maintenance: "Medio", icon: "mullet", reason: "Estilo atrevido con frente corto y nuca más larga.", barberGuide: "Pide frente tipo pixie texturizado con nuca más larga y ligera." },
+        { id: "f-22", name: "Garçon Elegante", maintenance: "Bajo", icon: "crop", reason: "Sofisticado y limpio con aire parisino clásico.", barberGuide: "Solicita corte corto masculino suavizado con patillas finas y flequillo ladeado." },
+        { id: "f-23", name: "Shaggy en Capas", maintenance: "Bajo", icon: "mullet", reason: "Ideal para cabello ondulado o rizado que busca ligereza.", barberGuide: "Pide capas escalonadas a tijera o navaja con flequillo ligero." },
+        { id: "f-24", name: "Shaggy Largo con Flequillo", maintenance: "Medio", icon: "longlayers", reason: "Aporta textura rock-chic conservando la melena larga.", barberGuide: "Solicita capas marcadas desde la coronilla con flequillo abierto." },
+        { id: "f-25", name: "Mullet Femenino Suave", maintenance: "Medio", icon: "mullet", reason: "Moderno y lleno de carácter con contornos ligeros.", barberGuide: "Pide laterales despejados alrededor de las orejas y capas largas atrás." },
+        { id: "f-26", name: "Corte en V (Melena Larga)", maintenance: "Bajo", icon: "longlayers", reason: "Estiliza la espalda y da gran movimiento a melenas largas.", barberGuide: "Solicita base terminada en punta suave en V con capas largas." },
+        { id: "f-27", name: "Corte en U Natural", maintenance: "Bajo", icon: "longlayers", reason: "Mantiene densidad en las puntas con caída armoniosa.", barberGuide: "Pide contorno redondeado en U con ligero desfilado frontal." },
+        { id: "f-28", name: "Corte Recto Largo (Blunt Cut)", maintenance: "Bajo", icon: "longlayers", reason: "Luce saludable, brillante y con máxima sensación de densidad.", barberGuide: "Solicita puntas completamente rectas en una sola longitud." },
+        { id: "f-29", name: "Melena con Flequillo Cortina", maintenance: "Medio", icon: "longlayers", reason: "Enmarca dulcemente el rostro y estiliza pómulos.", barberGuide: "Pide mantener largo general con desfilado frontal y flequillo cortina abierto." },
+        { id: "f-30", name: "Melena con Flequillo Birkin", maintenance: "Medio", icon: "longlayers", reason: "Aire vintage francés, suave y sumamente favorecedor.", barberGuide: "Solicita flequillo ligero a la altura de las pestañas con melena en capas." },
+        { id: "f-31", name: "Melena con Flequillo Recto", maintenance: "Medio", icon: "longlayers", reason: "Resalta la mirada y aporta un toque editorial definido.", barberGuide: "Pide flequillo recto tupido justo sobre las cejas y melena pulida." },
+        { id: "f-32", name: "Melena con Flequillo Wispy", maintenance: "Bajo", icon: "longlayers", reason: "Flequillo aireado y delicado que no recarga el rostro.", barberGuide: "Solicita flequillo muy ligero y desfilado integrado con los laterales." },
+        { id: "f-33", name: "Capas Largas Invisibles", maintenance: "Bajo", icon: "longlayers", reason: "Aporta movimiento sin que se noten escalones visibles.", barberGuide: "Pide capas internas ocultas conservando la línea base compacta." },
+        { id: "f-34", name: "Capas Estilo Rachel (90s)", maintenance: "Medio", icon: "longlayers", reason: "Volumen icónico alrededor del rostro con acabado pulido.", barberGuide: "Solicita capas medias escaladas hacia adentro que enmarquen la mandíbula." },
+        { id: "f-35", name: "Corte Midi en Capas", maintenance: "Bajo", icon: "bob", reason: "Equilibrio perfecto entre comodidad y feminidad.", barberGuide: "Pide largo medio bajo los hombros con capas fluidas." },
+        { id: "f-36", name: "Midi Recto con Movimiento", maintenance: "Bajo", icon: "bob", reason: "Minimalista y fácil de peinar liso o con ondas suaves.", barberGuide: "Solicita corte midi recto con puntas ligeramente texturizadas." },
+        { id: "f-37", name: "Degradado Frontal (Face Framing)", maintenance: "Bajo", icon: "longlayers", reason: "Ilumina y esculpe el óvalo facial sin sacrificar largo.", barberGuide: "Pide mechones frontales escalados desde el pómulo hacia abajo." },
+        { id: "f-38", name: "Corte Pluma (Feathered Cut)", maintenance: "Medio", icon: "longlayers", reason: "Puntas etéreas peinadas hacia afuera con gran glamour.", barberGuide: "Solicita capas desfiladas tipo pluma alrededor de toda la melena." },
+        { id: "f-39", name: "Corte Mariposa Corto", maintenance: "Medio", icon: "bob", reason: "Todo el volumen del butterfly cut en versión media melena.", barberGuide: "Pide capas envolventes sobre una base a la altura de los hombros." },
+        { id: "f-40", name: "Curly Shag (Para Rizos)", maintenance: "Bajo", icon: "mullet", reason: "Evita el efecto triángulo y define rizos con volumen equilibrado.", barberGuide: "Solicita corte en seco por capas redondeadas para rizos naturales." },
+        { id: "f-41", name: "Corte Morrison (Rizos)", maintenance: "Bajo", icon: "mullet", reason: "Rizos con volumen superior y flequillo rizado muy favorecedor.", barberGuide: "Pide capas cortas en coronilla y flequillo rizado integrado." },
+        { id: "f-42", name: "Bob Rizado con Flequillo", maintenance: "Bajo", icon: "bob", reason: "Juvenil, fresco y lleno de vitalidad para ondas o rizos.", barberGuide: "Solicita Bob en capas redondeadas a la mandíbula con flequillo suave." },
+        { id: "f-43", name: "Afro Redondo Esculpido", maintenance: "Bajo", icon: "bob", reason: "Silueta armoniosa y poderosa que celebra la textura natural.", barberGuide: "Pide esculpido en seco en forma redondeada equilibrada." },
+        { id: "f-44", name: "Tapered Cut Femenino", maintenance: "Bajo", icon: "crop", reason: "Elegante y cómodo, realza rizos en la zona superior.", barberGuide: "Solicita nuca y laterales rebajados en degradado con volumen arriba." },
+        { id: "f-45", name: "Buzz Cut Femenino Elegante", maintenance: "Muy Bajo", icon: "buzz", reason: "Audaz y sofisticado, centra toda la atención en el rostro.", barberGuide: "Pide rapado uniforme (#2 o #3) con contornos muy limpios." },
+        { id: "f-46", name: "Undercut Oculto en Nuca", maintenance: "Medio", icon: "longlayers", reason: "Aligera melenas muy abundantes con un detalle moderno oculto.", barberGuide: "Solicita rapado discreto en la nuca baja cubierto por la melena." },
+        { id: "f-47", name: "Side Shave Moderno", maintenance: "Medio", icon: "sidepart", reason: "Asimetría audaz que aporta gran personalidad.", barberGuide: "Pide un lateral rebajado con máquina y el resto en melena larga o bob." },
+        { id: "f-48", name: "Corte Hime Japonés", maintenance: "Medio", icon: "longlayers", reason: "Editorial y distintivo con mechones frontales rectos a la mejilla.", barberGuide: "Solicita mechones laterales rectos al mentón contrastando con melena larga." },
+        { id: "f-49", name: "Melena Boho Desfilada", maintenance: "Bajo", icon: "longlayers", reason: "Natural, romántica y con caída fluida sin esfuerzo.", barberGuide: "Pide melena larga con puntas desfiladas y ondas naturales." },
+        { id: "f-50", name: "Corte Octopus (Volumen Superior)", maintenance: "Medio", icon: "mullet", reason: "Volumen redondeado arriba con puntas largas y ligeras.", barberGuide: "Solicita capas superiores densas conectadas con largos muy desfilados." }
+      ],
+      unisex: [
+        { id: "u-01", name: "Wolf Cut Suave", maintenance: "Medio", icon: "mullet", reason: "Equilibra volumen superior y puntas ligeras con estética actual.", barberGuide: "Pide capas escaladas de arriba hacia abajo con flequillo abierto." },
+        { id: "u-02", name: "Crop Texturizado", maintenance: "Bajo", icon: "crop", reason: "Cómodo, limpio y fácil de adaptar a cualquier textura.", barberGuide: "Solicita laterales pulidos y parte superior con capas texturizadas." },
+        { id: "u-03", name: "Media Melena en Capas", maintenance: "Medio", icon: "bob", reason: "Versátil para llevar suelta, con raya al medio o recogida.", barberGuide: "Pide largo al cuello o mandíbula con capas ligeras." },
+        { id: "u-04", name: "Shag Moderno Unisex", maintenance: "Bajo", icon: "mullet", reason: "Look desenfadado con movimiento natural y gran carácter.", barberGuide: "Solicita capas desfiladas en coronilla y contornos suaves." },
+        { id: "u-05", name: "Undercut Elegante", maintenance: "Medio", icon: "quiff", reason: "Contraste definido entre laterales cortos y zona superior versátil.", barberGuide: "Pide laterales cortos desconectados y parte superior larga (9-11 cm)." },
+        { id: "u-06", name: "Buzz Cut Minimalista", maintenance: "Muy Bajo", icon: "buzz", reason: "Estilo limpio, audaz y libre de mantenimiento diario.", barberGuide: "Solicita máquina #3 uniforme con contornos bien perfilados." },
+        { id: "u-07", name: "Raya al Medio Relajada (Curtains)", maintenance: "Medio", icon: "sidepart", reason: "Caída natural a ambos lados del rostro que suaviza facciones.", barberGuide: "Pide largo medio a tijera con capas internas y raya natural al centro." },
+        { id: "u-08", name: "Soft Mullet", maintenance: "Medio", icon: "mullet", reason: "Silueta moderna con transición suave entre sienes y nuca.", barberGuide: "Solicita laterales ligeramente rebajados y mayor longitud atrás." },
+        { id: "u-09", name: "Taper Fade Limpio", maintenance: "Bajo", icon: "sidepart", reason: "Mantiene naturalidad general limpiando patillas y nuca.", barberGuide: "Pide Taper suave en patillas y nuca conservando volumen arriba." },
+        { id: "u-10", name: "Low Fade Versátil", maintenance: "Bajo", icon: "crop", reason: "Degradado bajo discreto apto para cualquier estilo.", barberGuide: "Solicita degradado bajo limpio y 5-6 cm moldeables arriba." },
+        { id: "u-11", name: "Mid Fade Texturizado", maintenance: "Bajo", icon: "crop", reason: "Moderno y fresco con textura dinámica superior.", barberGuide: "Pide degradado medio en lados y coronilla desfilada a tijera." },
+        { id: "u-12", name: "French Crop Unisex", maintenance: "Muy Bajo", icon: "crop", reason: "Minimalista y geométrico con flequillo corto.", barberGuide: "Solicita lados cortos y parte superior hacia adelante con flequillo." },
+        { id: "u-13", name: "Bixie Texturizado", maintenance: "Medio", icon: "crop", reason: "Fusión moderna entre pixie y bob de fácil estilizado.", barberGuide: "Pide capas cortas envolventes con patillas suaves y textura." },
+        { id: "u-14", name: "Mixie Moderno", maintenance: "Medio", icon: "mullet", reason: "Frente corto con nuca ligeramente larga, look editorial.", barberGuide: "Solicita zona frontal tipo pixie y nuca desfilada más larga." },
+        { id: "u-15", name: "Pixie Largo Andrógino", maintenance: "Medio", icon: "sidepart", reason: "Sofisticado y moldeable con caída lateral suave.", barberGuide: "Pide nuca pulida y mechones superiores largos con capas finas." },
+        { id: "u-16", name: "Bob Recto Minimalista", maintenance: "Bajo", icon: "bob", reason: "Líneas puras y modernas que enmarcan la mandíbula.", barberGuide: "Solicita corte recto parejo a la altura de la mandíbula." },
+        { id: "u-17", name: "Bob Despeinado (Messy Bob)", maintenance: "Bajo", icon: "bob", reason: "Textura relajada ideal para cabello con onda natural.", barberGuide: "Pide Bob a la mandíbula con puntas desfiladas y movimiento." },
+        { id: "u-18", name: "Long Bob Natural", maintenance: "Bajo", icon: "bob", reason: "Largo cómodo a los hombros con caída equilibrada.", barberGuide: "Solicita corte recto a los hombros con capas internas sutiles." },
+        { id: "u-19", name: "Clavicut Unisex", maintenance: "Bajo", icon: "bob", reason: "Elegante y estilizado justo a la altura de la clavícula.", barberGuide: "Pide largo a la clavícula con puntas limpias y ligeras." },
+        { id: "u-20", name: "Mod Cut Clásico", maintenance: "Medio", icon: "bob", reason: "Estética retro británica con capas y flequillo texturizado.", barberGuide: "Solicita corte a tijera con volumen en coronilla y flequillo ligero." },
+        { id: "u-21", name: "Bowl Cut Moderno Texturizado", maintenance: "Medio", icon: "crop", reason: "Reinterpretación editorial del corte tazón con undercut suave.", barberGuide: "Pide base rebajada abajo y capa superior redondeada con textura." },
+        { id: "u-22", name: "Hush Cut Ligero", maintenance: "Bajo", icon: "longlayers", reason: "Capas etéreas que reducen peso y aportan fluidez.", barberGuide: "Solicita capas largas muy suaves con flequillo aireado." },
+        { id: "u-23", name: "Kitty Cut Unisex", maintenance: "Bajo", icon: "longlayers", reason: "Capas largas estructuradas que estilizan cualquier rostro.", barberGuide: "Pide melena media con capas sutiles a la altura de los pómulos." },
+        { id: "u-24", name: "Surfer Flow Relajado", maintenance: "Bajo", icon: "longlayers", reason: "Caída libre y fresca con movimiento natural.", barberGuide: "Solicita capas largas desfiladas respetando la onda natural." },
+        { id: "u-25", name: "Bro Flow en Capas", maintenance: "Medio", icon: "longlayers", reason: "Media melena peinada hacia atrás con gran elegancia.", barberGuide: "Pide corte completo a tijera en capas largas hacia atrás." },
+        { id: "u-26", name: "Slick Back Pulido", maintenance: "Medio", icon: "sidepart", reason: "Peinado hacia atrás con acabado limpio y sofisticado.", barberGuide: "Solicita laterales rebajados y zona superior larga moldeable." },
+        { id: "u-27", name: "Quiff Ligero", maintenance: "Medio", icon: "quiff", reason: "Aporta altura frontal sutil sin rigidez.", barberGuide: "Pide laterales limpios y frente de 7 cm con capas ligeras." },
+        { id: "u-28", name: "Side Part Editorial", maintenance: "Medio", icon: "sidepart", reason: "Raya lateral marcada con acabado elegante y atemporal.", barberGuide: "Solicita corte a tijera estructurado con partición lateral definida." },
+        { id: "u-29", name: "Faux Hawk Suave", maintenance: "Medio", icon: "quiff", reason: "Dinámico y juvenil sin extremos rapados.", barberGuide: "Pide degradado suave en lados y volumen central texturizado." },
+        { id: "u-30", name: "Burst Fade Creativo", maintenance: "Medio", icon: "mullet", reason: "Degradado radial moderno alrededor de las orejas.", barberGuide: "Solicita Burst Fade en orejas conservando volumen superior y nuca." },
+        { id: "u-31", name: "Curly Crop Natural", maintenance: "Bajo", icon: "crop", reason: "Realza rizos cortos con laterales limpios y cómodos.", barberGuide: "Pide lados rebajados y rizos superiores recortados con forma natural." },
+        { id: "u-32", name: "Curly Shag en Capas", maintenance: "Bajo", icon: "mullet", reason: "Equilibra el volumen en cabellos rizados u ondulados.", barberGuide: "Solicita capas redondeadas cortadas en seco con flequillo rizado." },
+        { id: "u-33", name: "Afro Corto Definido", maintenance: "Bajo", icon: "buzz", reason: "Limpio, equilibrado y de contornos impecables.", barberGuide: "Pide largo parejo corto y líneas de contorno bien perfiladas." },
+        { id: "u-34", name: "Afro Medio Redondo", maintenance: "Bajo", icon: "bob", reason: "Volumen armónico que resalta la textura natural.", barberGuide: "Solicita forma redondeada simétrica recortada en seco." },
+        { id: "u-35", name: "Tapered Afro", maintenance: "Bajo", icon: "crop", reason: "Combina volumen superior con nuca y patillas limpias.", barberGuide: "Pide degradado en patillas y nuca manteniendo volumen arriba." },
+        { id: "u-36", name: "High Top Moderno", maintenance: "Medio", icon: "quiff", reason: "Silueta vertical estilizada con gran presencia.", barberGuide: "Solicita degradado alto en laterales y bloque superior definido." },
+        { id: "u-37", name: "Melena Larga Recta", maintenance: "Bajo", icon: "longlayers", reason: "Clásica, brillante y de aspecto denso y saludable.", barberGuide: "Pide puntas rectas uniformes sin capas marcadas." },
+        { id: "u-38", name: "Melena Larga en Capas Suaves", maintenance: "Bajo", icon: "longlayers", reason: "Aporta soltura y caída fluida a cabellos largos.", barberGuide: "Solicita capas largas integradas para dar movimiento." },
+        { id: "u-39", name: "Corte con Flequillo Cortina", maintenance: "Medio", icon: "longlayers", reason: "Suaviza la frente y enmarca pómulos con elegancia.", barberGuide: "Pide flequillo abierto al centro integrado con los laterales." },
+        { id: "u-40", name: "Corte con Flequillo Desfilado", maintenance: "Bajo", icon: "bob", reason: "Aporta frescura y ligereza a cualquier largo.", barberGuide: "Solicita flequillo ligero entresacado a la altura de las cejas." },
+        { id: "u-41", name: "Corte César Moderno", maintenance: "Muy Bajo", icon: "buzz", reason: "Corto, limpio y con flequillo recto minimalista.", barberGuide: "Pide largo corto parejo hacia adelante con flequillo recto." },
+        { id: "u-42", name: "Crew Cut Suave", maintenance: "Muy Bajo", icon: "buzz", reason: "Práctico y estructurado con frente ligeramente más largo.", barberGuide: "Solicita laterales cortos y 2-3 cm en el frente con degradado suave." },
+        { id: "u-43", name: "Buzz Cut con Diseño Geométrico", maintenance: "Bajo", icon: "buzz", reason: "Rapado limpio con línea sutil de estilo urbano.", barberGuide: "Pide rapado al #2 con Fade lateral y línea fina discreta." },
+        { id: "u-44", name: "Rapado al Ras Elegante", maintenance: "Muy Bajo", icon: "buzz", reason: "Minimalismo absoluto que destaca la estructura ósea.", barberGuide: "Solicita rapado uniforme al #0.5 o #1 en toda la cabeza." },
+        { id: "u-45", name: "Top Knot Unisex", maintenance: "Medio", icon: "quiff", reason: "Recogido alto moderno con laterales despejados.", barberGuide: "Pide laterales cortos y zona superior larga para recoger en alto." },
+        { id: "u-46", name: "Moño Bajo / Man Bun", maintenance: "Bajo", icon: "longlayers", reason: "Elegante y práctico para melenas medias o largas.", barberGuide: "Solicita largo parejo en capas largas apto para recoger atrás." },
+        { id: "u-47", name: "Corte Pluma (Feathered)", maintenance: "Medio", icon: "longlayers", reason: "Capas ligeras con puntas dinámicas hacia afuera.", barberGuide: "Pide desfilado tipo pluma alrededor del rostro y puntas." },
+        { id: "u-48", name: "Hime Cut Alternativo", maintenance: "Medio", icon: "longlayers", reason: "Contraste geométrico único entre frente corto y largo atrás.", barberGuide: "Solicita mechones frontales rectos a la mejilla y melena larga." },
+        { id: "u-49", name: "Jellyfish Cut Vanguardista", maintenance: "Alto", icon: "bob", reason: "Doble nivel audaz que mezcla bob superior y melena inferior.", barberGuide: "Pide capa superior tipo bob desconectada de la base larga." },
+        { id: "u-50", name: "Undercut con Melena Suelta", maintenance: "Medio", icon: "longlayers", reason: "Reduce volumen interno manteniendo una melena versátil.", barberGuide: "Solicita rebaje oculto en laterales bajos o nuca bajo la melena." }
+      ]
+    };
+
+    const DEMO_ANALYSIS = {
+      faceShape: "Rostro Ovalado",
+      densityScore: 80,
+      densityLabel: "Media",
+      textureScore: 85,
+      textureLabel: "Ondulado",
+      currentScore: 75,
+      currentLabel: "Necesita Actualización",
+      hairlineScore: 90,
+      hairlineLabel: "Definida",
+      overallScore: 90,
+      overallLabel: "Excelente Combinación"
+    };
+
+    // Estado global
+    const state = {
+      styleFilter: "masculino",
+      userImageDataUrl: null,
+      userImageBase64: null,
+      userImageMime: "image/jpeg",
+      analysis: { ...DEMO_ANALYSIS },
+      recommendations: JSON.parse(JSON.stringify(DEFAULT_RECOMMENDATIONS.masculino)),
+      selectedCutIndex: 0,
+      activeCustomCut: null,
+      tryOnCache: {},
+      savedLooks: [],
+      showingOriginalInModal: false,
+      cameraStream: null
+    };
+
+    // =========================================================================
+    // 2. UTILIDADES (API KEY, BACKOFF, TOAST, ÍCONOS SVG)
+    // =========================================================================
+    function getApiKey() {
+      try {
+        return (localStorage.getItem("studiocapilar_gemini_api_key") || "").trim();
+      } catch {
+        return "";
+      }
+    }
+
+    async function fetchWithRetry(url, options, maxRetries = 4) {
+      let delay = 1000;
+      for (let attempt = 0; attempt <= maxRetries; attempt++) {
+        try {
+          const res = await fetch(url, options);
+          if (res.ok) return res;
+          if ((res.status === 429 || res.status >= 500) && attempt < maxRetries) {
+            await new Promise(r => setTimeout(r, delay));
+            delay *= 2;
+            continue;
+          }
+          const errText = await res.text().catch(() => "");
+          throw new Error(`HTTP ${res.status}: ${errText.slice(0, 140)}`);
+        } catch (err) {
+          if (attempt === maxRetries) throw err;
+          await new Promise(r => setTimeout(r, delay));
+          delay *= 2;
+        }
+      }
+    }
+
+    function showToast(message, type = "info") {
+      const container = document.getElementById("toast-container");
+      const toast = document.createElement("div");
+      const styles = {
+        info: "bg-midnight/95 border-white/15 text-slate-100",
+        gold: "bg-midnight/95 border-gold-300/45 text-gold-200",
+        success: "bg-midnight/95 border-emerald-400/45 text-emerald-200",
+        error: "bg-midnight/95 border-rose-400/45 text-rose-200"
+      };
+      toast.className = `pointer-events-auto px-4 py-3 rounded-2xl border backdrop-blur-xl shadow-luxury text-xs sm:text-sm font-medium text-center transition-all duration-300 opacity-0 translate-y-2 ${styles[type] || styles.info}`;
+      toast.textContent = message;
+      container.appendChild(toast);
+      requestAnimationFrame(() => {
+        toast.classList.remove("opacity-0", "translate-y-2");
+      });
+      setTimeout(() => {
+        toast.classList.add("opacity-0", "translate-y-2");
+        setTimeout(() => toast.remove(), 300);
+      }, 3400);
+    }
+
+    function getHairstyleSvg(type, color = "#E7CA94") {
+      const paths = {
+        crop: `<path d="M5 14c0-4.5 3-7.5 7-7.5s7 3 7 7.5c-1.5-1.2-3.5-1.8-7-1.8S6.5 12.8 5 14z" fill="${color}"/><path d="M7 9l1.5-2.5L10 9l2-3 2 3 1.5-2L17 9" stroke="${color}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
+        sidepart: `<path d="M4.5 14.5C4.5 9.2 8 6 13 6c3.8 0 6.5 2.5 6.5 7.5-2-1.5-4.5-2.2-8-2.2-2.8 0-5 .9-7 3.2z" fill="${color}"/><path d="M9 6.8c2 1.2 4.5 1.8 8 1.5" stroke="#0E1526" stroke-width="1.4" stroke-linecap="round"/>`,
+        quiff: `<path d="M5 15c0-4 2.5-7 5-8.5 2-1.2 5.5-1 8 1.2 1.2 1.1 1.5 3.5 1.2 6.8-2-1.8-4.5-2.5-7.2-2.5S6.8 13 5 15z" fill="${color}"/><path d="M8.5 7.5c2.2-2.2 5.8-2 8.2.2" stroke="${color}" stroke-width="1.6" stroke-linecap="round" fill="none"/>`,
+        mullet: `<path d="M6 13c0-4 2.5-7 6-7s6 3 6 7c.8 2.2 1.5 4.2 1.5 6.5-1.8-.8-2.8-1.8-3.3-3.5-.8-2-2.1-3-4.2-3s-3.4 1-4.2 3c-.5 1.7-1.5 2.7-3.3 3.5 0-2.3.7-4.3 1.5-6.5z" fill="${color}"/>`,
+        buzz: `<path d="M6 14.5C6 10.2 8.7 7.5 12 7.5s6 2.7 6 7c-1.8-.9-3.8-1.3-6-1.3s-4.2.4-6 1.3z" fill="${color}"/>`,
+        bob: `<path d="M5 13c0-4.5 3-7.5 7-7.5s7 3 7 7.5v4.2c0 1.2-1 2-2.2 1.8-1.4-.2-2-1.5-2-3v-2.2c-1-.6-2-.9-2.8-.9s-1.8.3-2.8.9V16c0 1.5-.6 2.8-2 3-1.2.2-2.2-.6-2.2-1.8V13z" fill="${color}"/>`,
+        longlayers: `<path d="M5.5 12.5C5.5 7.8 8.3 5 12 5s6.5 2.8 6.5 7.5L20 20c-2-.4-3.2-1.5-3.6-3.5l-.6-3.2c-1-.7-2.2-1-3.8-1s-2.8.3-3.8 1l-.6 3.2C7.2 18.5 6 19.6 4 20l1.5-7.5z" fill="${color}"/>`
+      };
+      return `<svg width="26" height="26" class="w-6 h-6" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${paths[type] || paths.crop}</svg>`;
+    }
+
+    function downloadDataUrl(dataUrl, filename) {
+      const a = document.createElement("a");
+      a.href = dataUrl;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }
+
+    // =========================================================================
+    // 3. RENDERIZADO DE INTERFAZ
+    // =========================================================================
+    function renderMetrics() {
+      const a = state.analysis;
+      document.getElementById("metric-density-score").textContent = a.densityScore;
+      document.getElementById("metric-density-label").textContent = a.densityLabel;
+      document.getElementById("metric-density-bar").style.width = `${Math.min(100, Math.max(10, a.densityScore))}%`;
+
+      document.getElementById("metric-texture-score").textContent = a.textureScore;
+      document.getElementById("metric-texture-label").textContent = a.textureLabel;
+      document.getElementById("metric-texture-bar").style.width = `${Math.min(100, Math.max(10, a.textureScore))}%`;
+
+      document.getElementById("metric-current-score").textContent = a.currentScore;
+      document.getElementById("metric-current-label").textContent = a.currentLabel;
+      document.getElementById("metric-current-bar").style.width = `${Math.min(100, Math.max(10, a.currentScore))}%`;
+
+      document.getElementById("metric-hairline-score").textContent = a.hairlineScore;
+      document.getElementById("metric-hairline-label").textContent = a.hairlineLabel;
+      document.getElementById("metric-hairline-bar").style.width = `${Math.min(100, Math.max(10, a.hairlineScore))}%`;
+
+      document.getElementById("overall-score-value").textContent = a.overallScore;
+      document.getElementById("overall-score-caption").textContent = `${a.overallScore} • ${a.overallLabel}`;
+
+      const circumference = 2 * Math.PI * 50;
+      const offset = circumference - (Math.min(100, Math.max(0, a.overallScore)) / 100) * circumference;
+      document.getElementById("overall-score-ring").style.strokeDashoffset = offset.toFixed(1);
+
+      const suffix = state.userImageBase64 ? "Analizado" : "Demo";
+      document.getElementById("face-shape-badge").textContent = `${a.faceShape} • ${suffix}`;
+      document.getElementById("status-dot").className = state.userImageBase64
+        ? "w-2 h-2 rounded-full bg-emerald-400 shrink-0"
+        : "w-2 h-2 rounded-full bg-gold-300 shrink-0";
+    }
+
+    function renderStyleFilterButtons() {
+      document.querySelectorAll(".style-filter-btn").forEach(btn => {
+        const active = btn.getAttribute("data-style-filter") === state.styleFilter;
+        if (active) {
+          btn.className = "style-filter-btn px-3.5 sm:px-5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-gold-400/25 to-amethyst-500/25 text-gold-200 border border-gold-300/40 transition cursor-pointer inline-flex items-center gap-1.5";
+        } else {
+          btn.className = "style-filter-btn px-3.5 sm:px-5 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-400 hover:text-white border border-transparent transition cursor-pointer inline-flex items-center gap-1.5";
+        }
+      });
+
+      const beardWrap = document.getElementById("beard-selector-wrapper");
+      if (state.styleFilter === "femenino") {
+        beardWrap.classList.add("hidden");
+      } else {
+        beardWrap.classList.remove("hidden");
+      }
+    }
+
+    function renderManualCutSelector() {
+      const select = document.getElementById("manual-cut-select");
+      if (!select) return;
+      const list = MANUAL_CUTS_CATALOG[state.styleFilter] || MANUAL_CUTS_CATALOG.masculino;
+      const countBadge = document.getElementById("manual-cuts-count");
+      if (countBadge) countBadge.textContent = `${list.length} estilos`;
+
+      select.innerHTML = "";
+      list.forEach((cut, idx) => {
+        const opt = document.createElement("option");
+        opt.value = cut.id;
+        opt.textContent = `${idx + 1}. ${cut.name} • Mant. ${cut.maintenance}`;
+        select.appendChild(opt);
+      });
+    }
+
+    function getActiveCut() {
+      return state.activeCustomCut || state.recommendations[state.selectedCutIndex];
+    }
+
+    function renderRecommendations() {
+      const grid = document.getElementById("recommendations-grid");
+      grid.innerHTML = "";
+
+      state.recommendations.forEach((cut, idx) => {
+        const isTop = idx === 0;
+        const isSelected = !state.activeCustomCut && idx === state.selectedCutIndex;
+        const isFifthOnMobile = idx === 4 ? "col-span-2 sm:col-span-1" : "";
+
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = `${isFifthOnMobile} group relative text-left p-4 rounded-2xl border transition-all duration-200 cursor-pointer flex flex-col items-center text-center ${
+          isTop
+            ? "bg-gradient-to-b from-gold-400/18 via-slatecard/85 to-obsidian/90 border-gold-300/45 hover:border-gold-300"
+            : "bg-gradient-to-b from-amethyst-500/14 via-slatecard/80 to-obsidian/90 border-white/10 hover:border-amethyst-400/50"
+        } ${isSelected ? "ring-2 ring-gold-300/60" : ""}`;
+
+        const iconColor = isTop ? "#E7CA94" : "#C4B5FD";
+        const rankBadge = isTop
+          ? `<span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-gold-400/20 text-gold-200 border border-gold-300/35 mb-2.5">★ Top Match</span>`
+          : `<span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-white/8 text-slate-300 mb-2.5">#${idx + 1}</span>`;
+
+        card.innerHTML = `
+          ${rankBadge}
+          <div class="w-12 h-12 rounded-2xl ${isTop ? "bg-gold-400/15 border-gold-300/30" : "bg-amethyst-500/15 border-amethyst-400/25"} border flex items-center justify-center mb-3 group-hover:scale-105 transition-transform">
+            ${getHairstyleSvg(cut.icon, iconColor)}
+          </div>
+          <h3 class="text-xs sm:text-sm font-bold text-white leading-snug line-clamp-2 min-h-[2.4em]">${cut.name}</h3>
+          <p class="mt-2 text-base font-extrabold ${isTop ? "text-gold-300" : "text-amethyst-300"}">${cut.match}%</p>
+          <span class="text-[10px] text-slate-400 mt-0.5">Ver y probar →</span>
+        `;
+
+        card.addEventListener("click", () => openStyleModal(idx));
+        grid.appendChild(card);
+      });
+    }
+
+    function updateSettingsIndicator() {
+      const dot = document.getElementById("settings-active-dot");
+      if (getApiKey()) {
+        dot.classList.remove("hidden");
+      } else {
+        dot.classList.add("hidden");
+      }
+    }
+
+    function updateCompareBadge() {
+      const badge = document.getElementById("compare-badge");
+      const count = state.savedLooks.length;
+      if (count > 0) {
+        badge.textContent = count;
+        badge.classList.remove("hidden");
+      } else {
+        badge.classList.add("hidden");
+      }
+    }
+
+    // =========================================================================
+    // 4. CARGA DE IMAGEN Y ANÁLISIS REAL CON GEMINI 3 FLASH
+    // =========================================================================
+    function handleImageSelected(dataUrl, mimeType = "image/jpeg") {
+      const base64 = dataUrl.split(",")[1];
+      state.userImageDataUrl = dataUrl;
+      state.userImageBase64 = base64;
+      state.userImageMime = mimeType;
+      state.tryOnCache = {};
+      state.savedLooks = [{ id: "original", label: "Foto Original", dataUrl }];
+      updateCompareBadge();
+
+      const img = document.getElementById("portrait-image");
+      img.src = dataUrl;
+      img.classList.remove("hidden");
+      document.getElementById("portrait-demo-svg").classList.add("hidden");
+
+      analyzePortraitWithAI(base64, mimeType);
+    }
+
+    async function analyzePortraitWithAI(base64Data, mimeType) {
+      const overlay = document.getElementById("scanning-overlay");
+      overlay.classList.remove("hidden");
+
+      const prompt = `Analiza el rostro y el cabello de la persona en esta foto para la categoría de estilo "${state.styleFilter}".
+Responde EXCLUSIVAMENTE en español y en JSON válido con los campos solicitados.
+Asigna puntajes realistas entre 60 y 98 y recomienda exactamente 5 cortes ideales para su tipo de rostro y textura.
+En el campo "icon" de cada recomendación usa solo uno de estos valores exactos: "crop", "sidepart", "quiff", "mullet", "buzz", "bob", "longlayers".`;
+
+      const payload = {
+        contents: [
+          {
+            role: "user",
+            parts: [
+              { text: prompt },
+              { inlineData: { mimeType, data: base64Data } }
+            ]
+          }
+        ],
+        generationConfig: {
+          responseMimeType: "application/json",
+          responseSchema: {
+            type: "OBJECT",
+            properties: {
+              faceShape: { type: "STRING" },
+              densityScore: { type: "INTEGER" },
+              densityLabel: { type: "STRING" },
+              textureScore: { type: "INTEGER" },
+              textureLabel: { type: "STRING" },
+              currentScore: { type: "INTEGER" },
+              currentLabel: { type: "STRING" },
+              hairlineScore: { type: "INTEGER" },
+              hairlineLabel: { type: "STRING" },
+              overallScore: { type: "INTEGER" },
+              overallLabel: { type: "STRING" },
+              recommendations: {
+                type: "ARRAY",
+                items: {
+                  type: "OBJECT",
+                  properties: {
+                    name: { type: "STRING" },
+                    match: { type: "INTEGER" },
+                    maintenance: { type: "STRING" },
+                    icon: { type: "STRING" },
+                    reason: { type: "STRING" },
+                    barberGuide: { type: "STRING" }
+                  },
+                  required: ["name", "match", "maintenance", "icon", "reason", "barberGuide"]
+                }
+              }
+            },
+            required: [
+              "faceShape", "densityScore", "densityLabel", "textureScore", "textureLabel",
+              "currentScore", "currentLabel", "hairlineScore", "hairlineLabel",
+              "overallScore", "overallLabel", "recommendations"
+            ]
+          }
+        }
+      };
+
+      try {
+        const apiKey = getApiKey();
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+        const res = await fetchWithRetry(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (!rawText) throw new Error("Respuesta vacía del modelo.");
+        const parsed = JSON.parse(rawText);
+
+        state.analysis = {
+          faceShape: parsed.faceShape || "Rostro Ovalado",
+          densityScore: Number(parsed.densityScore) || 82,
+          densityLabel: parsed.densityLabel || "Media",
+          textureScore: Number(parsed.textureScore) || 84,
+          textureLabel: parsed.textureLabel || "Ondulado",
+          currentScore: Number(parsed.currentScore) || 78,
+          currentLabel: parsed.currentLabel || "Actualizable",
+          hairlineScore: Number(parsed.hairlineScore) || 88,
+          hairlineLabel: parsed.hairlineLabel || "Equilibrada",
+          overallScore: Number(parsed.overallScore) || 89,
+          overallLabel: parsed.overallLabel || "Excelente Combinación"
+        };
+
+        if (Array.isArray(parsed.recommendations) && parsed.recommendations.length >= 5) {
+          state.recommendations = parsed.recommendations.slice(0, 5);
+        }
+
+        renderMetrics();
+        renderRecommendations();
+        showToast("Análisis capilar con IA completado.", "success");
+      } catch (err) {
+        renderMetrics();
+        showToast("No se pudo conectar con la IA. Verifica tu conexión o clave en Ajustes.", "error");
+      } finally {
+        overlay.classList.add("hidden");
+      }
+    }
+
+    // =========================================================================
+    // 5. PROBADOR VIRTUAL CON GEMINI 3.1 FLASH IMAGE
+    // =========================================================================
+    function getCurrentTryOnCacheKey() {
+      const color = document.getElementById("select-hair-color").value;
+      const beard = state.styleFilter === "femenino" ? "none" : document.getElementById("select-beard-style").value;
+      const cutKey = state.activeCustomCut ? `custom_${state.activeCustomCut.id}` : `rec_${state.selectedCutIndex}`;
+      return `${state.styleFilter}_${cutKey}_${color}_${beard}`;
+    }
+
+    async function runVirtualTryOn() {
+      if (!state.userImageBase64) {
+        showToast("Primero sube una foto o toma una selfie para probar el corte.", "gold");
+        document.getElementById("file-input").click();
+        return;
+      }
+
+      const cut = getActiveCut();
+      if (!cut) return;
+
+      const color = document.getElementById("select-hair-color").value;
+      const beard = state.styleFilter === "femenino" ? "mantener actual" : document.getElementById("select-beard-style").value;
+      const cacheKey = getCurrentTryOnCacheKey();
+
+      if (state.tryOnCache[cacheKey]) {
+        showTryOnResult(state.tryOnCache[cacheKey]);
+        return;
+      }
+
+      const loading = document.getElementById("tryon-loading");
+      const btn = document.getElementById("btn-run-tryon");
+      loading.classList.remove("hidden");
+      btn.disabled = true;
+      btn.classList.add("opacity-60");
+
+      const colorText = color === "mantener color natural"
+        ? "Keep the person's natural hair color."
+        : `Change the hair color realistically to: ${color}.`;
+      const beardText = state.styleFilter === "femenino" || beard === "mantener actual"
+        ? "Keep facial hair unchanged."
+        : `Adjust facial hair realistically to: ${beard}.`;
+
+      const prompt = `Edit ONLY the hairstyle (and specified hair color/beard) of the person in this photo.
+Apply this exact hairstyle: "${cut.name}" (${cut.barberGuide}).
+${colorText}
+${beardText}
+CRITICAL: Preserve the exact identity, face shape, eyes, nose, skin tone, expression, clothing, lighting, and background of the original person. Produce a photorealistic salon studio portrait.`;
+
+      const payload = {
+        contents: [
+          {
+            role: "user",
+            parts: [
+              { text: prompt },
+              { inlineData: { mimeType: state.userImageMime, data: state.userImageBase64 } }
+            ]
+          }
+        ],
+        generationConfig: {
+          responseModalities: ["TEXT", "IMAGE"]
+        }
+      };
+
+      try {
+        const apiKey = getApiKey();
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-image:generateContent?key=${apiKey}`;
+        const res = await fetchWithRetry(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        const part = data?.candidates?.[0]?.content?.parts?.find(p => p.inlineData);
+        if (!part?.inlineData?.data) throw new Error("No se recibió imagen simulada.");
+
+        const outMime = part.inlineData.mimeType || "image/png";
+        const outUrl = `data:${outMime};base64,${part.inlineData.data}`;
+
+        state.tryOnCache[cacheKey] = outUrl;
+        const lookLabel = `${cut.name}${color !== "mantener color natural" ? " (" + color.split(" ")[0] + ")" : ""}`;
+        if (!state.savedLooks.some(l => l.id === cacheKey)) {
+          state.savedLooks.push({ id: cacheKey, label: lookLabel, dataUrl: outUrl });
+          updateCompareBadge();
+        }
+
+        showTryOnResult(outUrl);
+        showToast("Simulación generada con éxito.", "success");
+      } catch (err) {
+        showToast("Error al generar la simulación. Revisa tu conexión o clave API en Ajustes.", "error");
+      } finally {
+        loading.classList.add("hidden");
+        btn.disabled = false;
+        btn.classList.remove("opacity-60");
+      }
+    }
+
+    function showTryOnResult(dataUrl) {
+      state.showingOriginalInModal = false;
+      const img = document.getElementById("style-preview-img");
+      img.src = dataUrl;
+      img.classList.remove("hidden");
+      document.getElementById("style-preview-placeholder").classList.add("hidden");
+
+      const toggleBtn = document.getElementById("btn-toggle-before-after");
+      const toggleLabel = document.getElementById("btn-toggle-before-after-text");
+      if (toggleLabel) toggleLabel.textContent = "Ver Original";
+      toggleBtn.classList.remove("hidden");
+      document.getElementById("tryon-actions-bar").classList.remove("hidden");
+    }
+
+    // =========================================================================
+    // 6. MODALES (DETALLES, CÁMARA, COMPARADOR, AJUSTES)
+    // =========================================================================
+    function openStyleModal(index) {
+      state.activeCustomCut = null;
+      state.selectedCutIndex = index;
+      const cut = state.recommendations[index];
+      if (!cut) return;
+
+      document.getElementById("style-modal-match").textContent = `${cut.match}% Compatible`;
+      document.getElementById("style-modal-maintenance").textContent = `Mantenimiento ${cut.maintenance}`;
+      document.getElementById("style-modal-name").textContent = cut.name;
+      document.getElementById("style-modal-reason").textContent = cut.reason;
+      document.getElementById("style-modal-barber").textContent = cut.barberGuide;
+      document.getElementById("style-modal-icon").innerHTML = getHairstyleSvg(cut.icon, "#E7CA94");
+      document.getElementById("btn-next-cut-modal-label").textContent = `Ver otro corte (${index + 1}/${state.recommendations.length})`;
+
+      syncStyleModalPreview();
+      document.getElementById("style-modal").classList.remove("hidden");
+      renderRecommendations();
+    }
+
+    function openCustomStyleModal(cutObj, autoGenerate = false) {
+      if (!cutObj) return;
+      state.activeCustomCut = cutObj;
+
+      document.getElementById("style-modal-match").textContent = "Selección Manual";
+      document.getElementById("style-modal-maintenance").textContent = `Mantenimiento ${cutObj.maintenance}`;
+      document.getElementById("style-modal-name").textContent = cutObj.name;
+      document.getElementById("style-modal-reason").textContent = cutObj.reason;
+      document.getElementById("style-modal-barber").textContent = cutObj.barberGuide;
+      document.getElementById("style-modal-icon").innerHTML = getHairstyleSvg(cutObj.icon, "#C4B5FD");
+      document.getElementById("btn-next-cut-modal-label").textContent = "Ver cortes recomendados";
+
+      syncStyleModalPreview();
+      document.getElementById("style-modal").classList.remove("hidden");
+
+      if (autoGenerate) {
+        if (state.userImageBase64) {
+          runVirtualTryOn();
+        } else {
+          showToast("Sube una foto o usa la cámara para generar este corte con IA.", "gold");
+        }
+      }
+    }
+
+    function syncStyleModalPreview() {
+      const cacheKey = getCurrentTryOnCacheKey();
+      const cached = state.tryOnCache[cacheKey];
+      const img = document.getElementById("style-preview-img");
+      const placeholder = document.getElementById("style-preview-placeholder");
+      const toggleBtn = document.getElementById("btn-toggle-before-after");
+      const actionsBar = document.getElementById("tryon-actions-bar");
+
+      if (cached) {
+        showTryOnResult(cached);
+      } else if (state.userImageDataUrl) {
+        img.src = state.userImageDataUrl;
+        img.classList.remove("hidden");
+        placeholder.classList.add("hidden");
+        toggleBtn.classList.add("hidden");
+        actionsBar.classList.add("hidden");
+      } else {
+        img.classList.add("hidden");
+        placeholder.classList.remove("hidden");
+        toggleBtn.classList.add("hidden");
+        actionsBar.classList.add("hidden");
+      }
+    }
+
+    function cycleNextCut() {
+      state.activeCustomCut = null;
+      const nextIdx = (state.selectedCutIndex + 1) % state.recommendations.length;
+      openStyleModal(nextIdx);
+    }
+
+    function downloadCurrentTryOn() {
+      const dataUrl = state.tryOnCache[getCurrentTryOnCacheKey()];
+      if (!dataUrl) return;
+      const cut = getActiveCut();
+      const slug = (cut?.name || "corte").toLowerCase().replace(/[^a-z0-9]+/g, "-");
+      downloadDataUrl(dataUrl, `my-hairstyles-${slug}.png`);
+      showToast("Imagen descargada en tu dispositivo.", "success");
+    }
+
+    async function shareCurrentTryOn() {
+      const dataUrl = state.tryOnCache[getCurrentTryOnCacheKey()];
+      if (!dataUrl) return;
+      const cut = getActiveCut();
+      const slug = (cut?.name || "corte").toLowerCase().replace(/[^a-z0-9]+/g, "-");
+
+      try {
+        const res = await fetch(dataUrl);
+        const blob = await res.blob();
+        const file = new File([blob], `my-hairstyles-${slug}.png`, { type: blob.type || "image/png" });
+
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({
+            title: `my hairstyles — ${cut?.name || "Mi nuevo corte"}`,
+            text: `Mira cómo me queda el corte "${cut?.name || ""}" simulado con my hairstyles.`,
+            files: [file]
+          });
+          return;
+        }
+      } catch (err) {
+        if (err && err.name === "AbortError") return;
+      }
+
+      downloadDataUrl(dataUrl, `my-hairstyles-${slug}.png`);
+      showToast("Tu navegador no soporta compartir directo; imagen descargada lista para enviar.", "gold");
+    }
+
+    function copyBarberGuide() {
+      const text = document.getElementById("style-modal-barber").textContent || "";
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("Guía de barbería copiada al portapapeles.", "success");
+      } catch {
+        showToast("No se pudo copiar automáticamente.", "error");
+      }
+      ta.remove();
+    }
+
+    // Cámara
+    async function openCameraModal() {
+      const modal = document.getElementById("camera-modal");
+      const video = document.getElementById("camera-video");
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: "user", width: { ideal: 720 }, height: { ideal: 960 } },
+          audio: false
+        });
+        state.cameraStream = stream;
+        video.srcObject = stream;
+        modal.classList.remove("hidden");
+      } catch {
+        showToast("No se pudo acceder a la cámara. Puedes subir una foto desde tu galería.", "error");
+      }
+    }
+
+    function closeCameraModal() {
+      if (state.cameraStream) {
+        state.cameraStream.getTracks().forEach(t => t.stop());
+        state.cameraStream = null;
+      }
+      document.getElementById("camera-modal").classList.add("hidden");
+    }
+
+    function captureFromCamera() {
+      const video = document.getElementById("camera-video");
+      if (!video.videoWidth) return;
+      const canvas = document.createElement("canvas");
+      canvas.width = video.videoWidth;
+      canvas.height = video.videoHeight;
+      const ctx = canvas.getContext("2d");
+      ctx.translate(canvas.width, 0);
+      ctx.scale(-1, 1);
+      ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+      const dataUrl = canvas.toDataURL("image/jpeg", 0.92);
+      closeCameraModal();
+      handleImageSelected(dataUrl, "image/jpeg");
+    }
+
+    // Comparador A vs B
+    function openCompareModal() {
+      const modal = document.getElementById("compare-modal");
+      const empty = document.getElementById("compare-empty-state");
+      const content = document.getElementById("compare-content");
+
+      if (state.savedLooks.length < 2) {
+        empty.classList.remove("hidden");
+        content.classList.add("hidden");
+      } else {
+        empty.classList.add("hidden");
+        content.classList.remove("hidden");
+
+        const selA = document.getElementById("compare-select-a");
+        const selB = document.getElementById("compare-select-b");
+        selA.innerHTML = "";
+        selB.innerHTML = "";
+
+        state.savedLooks.forEach((look, i) => {
+          const optA = new Option(look.label, i);
+          const optB = new Option(look.label, i);
+          selA.add(optA);
+          selB.add(optB);
+        });
+
+        selA.value = "0";
+        selB.value = String(state.savedLooks.length - 1);
+        updateCompareImages();
+      }
+
+      modal.classList.remove("hidden");
+    }
+
+    function updateCompareImages() {
+      const idxA = Number(document.getElementById("compare-select-a").value) || 0;
+      const idxB = Number(document.getElementById("compare-select-b").value) || 0;
+      if (state.savedLooks[idxA]) document.getElementById("compare-img-a").src = state.savedLooks[idxA].dataUrl;
+      if (state.savedLooks[idxB]) document.getElementById("compare-img-b").src = state.savedLooks[idxB].dataUrl;
+    }
+
+    async function downloadCombinedComparison() {
+      const idxA = Number(document.getElementById("compare-select-a").value) || 0;
+      const idxB = Number(document.getElementById("compare-select-b").value) || 0;
+      const lookA = state.savedLooks[idxA];
+      const lookB = state.savedLooks[idxB];
+      if (!lookA || !lookB) return;
+
+      const loadImg = src => new Promise((resolve, reject) => {
+        const im = new Image();
+        im.onload = () => resolve(im);
+        im.onerror = reject;
+        im.src = src;
+      });
+
+      try {
+        const [imgA, imgB] = await Promise.all([loadImg(lookA.dataUrl), loadImg(lookB.dataUrl)]);
+        const w = 520, h = 650, pad = 24, header = 62;
+        const canvas = document.createElement("canvas");
+        canvas.width = w * 2 + pad * 3;
+        canvas.height = h + header + pad * 2;
+        const ctx = canvas.getContext("2d");
+
+        ctx.fillStyle = "#070B14";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.fillStyle = "#E7CA94";
+        ctx.font = "bold 24px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("my hairstyles — Comparativa de Estilo", canvas.width / 2, 42);
+
+        const drawCover = (img, x, y, boxW, boxH) => {
+          const ratio = Math.max(boxW / img.width, boxH / img.height);
+          const nw = img.width * ratio;
+          const nh = img.height * ratio;
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(x, y, boxW, boxH);
+          ctx.clip();
+          ctx.drawImage(img, x + (boxW - nw) / 2, y + (boxH - nh) / 2, nw, nh);
+          ctx.restore();
+        };
+
+        drawCover(imgA, pad, header, w, h);
+        drawCover(imgB, pad * 2 + w, header, w, h);
+
+        ctx.fillStyle = "rgba(7, 11, 20, 0.78)";
+        ctx.fillRect(pad, header + h - 46, w, 46);
+        ctx.fillRect(pad * 2 + w, header + h - 46, w, 46);
+
+        ctx.fillStyle = "#FFFFFF";
+        ctx.font = "bold 18px sans-serif";
+        ctx.fillText(lookA.label, pad + w / 2, header + h - 17);
+        ctx.fillText(lookB.label, pad * 2 + w + w / 2, header + h - 17);
+
+        downloadDataUrl(canvas.toDataURL("image/png"), "my-hairstyles-comparativa.png");
+        showToast("Comparativa descargada.", "success");
+      } catch {
+        showToast("No se pudo generar la imagen comparativa.", "error");
+      }
+    }
+
+    // =========================================================================
+    // 7. INICIALIZACIÓN Y EVENTOS
+    // =========================================================================
+    function initApp() {
+      renderMetrics();
+      renderStyleFilterButtons();
+      renderManualCutSelector();
+      renderRecommendations();
+      updateSettingsIndicator();
+      updateCompareBadge();
+
+      // Subir foto
+      const fileInput = document.getElementById("file-input");
+      const triggerUpload = () => fileInput.click();
+      document.getElementById("btn-upload-photo").addEventListener("click", triggerUpload);
+      document.getElementById("btn-change-photo-inline").addEventListener("click", triggerUpload);
+
+      fileInput.addEventListener("change", e => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          handleImageSelected(ev.target.result, file.type || "image/jpeg");
+        };
+        reader.readAsDataURL(file);
+        fileInput.value = "";
+      });
+
+      // Filtros Masculino / Femenino / Unisex
+      document.querySelectorAll(".style-filter-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const nextFilter = btn.getAttribute("data-style-filter");
+          if (nextFilter === state.styleFilter) return;
+          state.styleFilter = nextFilter;
+          state.selectedCutIndex = 0;
+          state.activeCustomCut = null;
+          state.recommendations = JSON.parse(JSON.stringify(DEFAULT_RECOMMENDATIONS[nextFilter]));
+          renderStyleFilterButtons();
+          renderManualCutSelector();
+          renderRecommendations();
+          if (state.userImageBase64) {
+            analyzePortraitWithAI(state.userImageBase64, state.userImageMime);
+          }
+        });
+      });
+
+      // Catálogo manual de cortes
+      document.getElementById("btn-generate-manual-cut").addEventListener("click", () => {
+        const select = document.getElementById("manual-cut-select");
+        const list = MANUAL_CUTS_CATALOG[state.styleFilter] || MANUAL_CUTS_CATALOG.masculino;
+        const chosen = list.find(c => c.id === select.value) || list[0];
+        openCustomStyleModal(chosen, true);
+      });
+
+      // CTA principales
+      document.getElementById("btn-find-best").addEventListener("click", () => {
+        if (!state.userImageBase64) {
+          showToast("Sube una foto o toma una selfie para analizar tu mejor corte.", "gold");
+          fileInput.click();
+        } else {
+          openStyleModal(0);
+        }
+      });
+
+      document.getElementById("btn-next-cut-main").addEventListener("click", cycleNextCut);
+
+      // Modal de detalles y probador
+      document.getElementById("btn-close-style-modal").addEventListener("click", () => {
+        document.getElementById("style-modal").classList.add("hidden");
+      });
+      document.getElementById("btn-run-tryon").addEventListener("click", runVirtualTryOn);
+      document.getElementById("btn-next-cut-modal").addEventListener("click", cycleNextCut);
+      document.getElementById("btn-copy-barber-guide").addEventListener("click", copyBarberGuide);
+      document.getElementById("btn-download-tryon").addEventListener("click", downloadCurrentTryOn);
+      document.getElementById("btn-share-tryon").addEventListener("click", shareCurrentTryOn);
+      document.getElementById("btn-send-to-compare").addEventListener("click", () => {
+        document.getElementById("style-modal").classList.add("hidden");
+        openCompareModal();
+      });
+
+      document.getElementById("select-hair-color").addEventListener("change", syncStyleModalPreview);
+      document.getElementById("select-beard-style").addEventListener("change", syncStyleModalPreview);
+
+      document.getElementById("btn-toggle-before-after").addEventListener("click", () => {
+        const img = document.getElementById("style-preview-img");
+        const toggleLabel = document.getElementById("btn-toggle-before-after-text");
+        const cached = state.tryOnCache[getCurrentTryOnCacheKey()];
+        if (!cached || !state.userImageDataUrl) return;
+        state.showingOriginalInModal = !state.showingOriginalInModal;
+        img.src = state.showingOriginalInModal ? state.userImageDataUrl : cached;
+        if (toggleLabel) toggleLabel.textContent = state.showingOriginalInModal ? "Ver Simulación IA" : "Ver Original";
+      });
+
+      // Cámara
+      document.getElementById("btn-open-camera").addEventListener("click", openCameraModal);
+      document.getElementById("btn-close-camera").addEventListener("click", closeCameraModal);
+      document.getElementById("btn-capture-photo").addEventListener("click", captureFromCamera);
+
+      // Comparador
+      document.getElementById("btn-open-compare").addEventListener("click", openCompareModal);
+      document.getElementById("btn-close-compare").addEventListener("click", () => {
+        document.getElementById("compare-modal").classList.add("hidden");
+      });
+      document.getElementById("compare-select-a").addEventListener("change", updateCompareImages);
+      document.getElementById("compare-select-b").addEventListener("change", updateCompareImages);
+      document.getElementById("btn-download-compare").addEventListener("click", downloadCombinedComparison);
+
+      // Ajustes
+      document.getElementById("btn-open-settings").addEventListener("click", () => {
+        document.getElementById("input-api-key").value = getApiKey();
+        document.getElementById("settings-modal").classList.remove("hidden");
+      });
+      document.getElementById("btn-close-settings").addEventListener("click", () => {
+        document.getElementById("settings-modal").classList.add("hidden");
+      });
+      document.getElementById("btn-save-api-key").addEventListener("click", () => {
+        const val = document.getElementById("input-api-key").value.trim();
+        try {
+          if (val) localStorage.setItem("studiocapilar_gemini_api_key", val);
+          else localStorage.removeItem("studiocapilar_gemini_api_key");
+        } catch {}
+        updateSettingsIndicator();
+        document.getElementById("settings-modal").classList.add("hidden");
+        showToast("Configuración guardada.", "success");
+      });
+      document.getElementById("btn-clear-api-key").addEventListener("click", () => {
+        document.getElementById("input-api-key").value = "";
+        try { localStorage.removeItem("studiocapilar_gemini_api_key"); } catch {}
+        updateSettingsIndicator();
+        showToast("Clave eliminada.", "info");
+      });
+
+      // Cerrar modales tocando el fondo oscuro
+      ["style-modal", "compare-modal", "settings-modal"].forEach(id => {
+        document.getElementById(id).addEventListener("click", e => {
+          if (e.target.id === id) document.getElementById(id).classList.add("hidden");
+        });
+      });
+      document.getElementById("camera-modal").addEventListener("click", e => {
+        if (e.target.id === "camera-modal") closeCameraModal();
+      });
+    }
+
+    window.addEventListener("DOMContentLoaded", initApp);
+  </script>
+</body>
+</html>
