@@ -1168,21 +1168,35 @@
     // 2. UTILIDADES (BACKOFF, TOAST, ÍCONOS SVG)
     // =========================================================================
 
-    async function fetchWithRetry(url, options, maxRetries = 4) {
+    async function fetchWithRetry(url, options, maxRetries = 3) {
       let delay = 1000;
       for (let attempt = 0; attempt <= maxRetries; attempt++) {
         try {
           const res = await fetch(url, options);
           if (res.ok) return res;
-          if ((res.status === 429 || res.status >= 500) && attempt < maxRetries) {
+
+          const errPayload = await res.json().catch(async () => {
+            const text = await res.text().catch(() => "");
+            return { error: text };
+          });
+
+          const shouldRetry =
+            attempt < maxRetries &&
+            (res.status >= 500 || (res.status === 429 && errPayload?.retryable === true));
+
+          if (shouldRetry) {
             await new Promise(r => setTimeout(r, delay));
             delay *= 2;
             continue;
           }
-          const errText = await res.text().catch(() => "");
-          throw new Error(`HTTP ${res.status}: ${errText.slice(0, 140)}`);
+
+          const apiError = new Error(errPayload?.error || `Error HTTP ${res.status}`);
+          apiError.noRetry = true;
+          apiError.code = errPayload?.code;
+          apiError.status = res.status;
+          throw apiError;
         } catch (err) {
-          if (attempt === maxRetries) throw err;
+          if (err?.noRetry || attempt === maxRetries) throw err;
           await new Promise(r => setTimeout(r, delay));
           delay *= 2;
         }
@@ -1412,7 +1426,7 @@
         showToast("Análisis capilar con IA completado.", "success");
       } catch (err) {
         renderMetrics();
-        showToast("No se pudo conectar con la IA. Verifica tu conexión o intenta de nuevo.", "error");
+        showToast(err?.message || "No se pudo conectar con la IA. Verifica tu conexión o intenta de nuevo.", "error");
       } finally {
         overlay.classList.add("hidden");
       }
@@ -1492,7 +1506,7 @@ CRITICAL: Preserve the exact identity, face shape, eyes, nose, skin tone, expres
         showTryOnResult(outUrl);
         showToast("Simulación generada con éxito.", "success");
       } catch (err) {
-        showToast("Error al generar la simulación. Verifica tu conexión o clave API en Settings > Secrets.", "error");
+        showToast(err?.message || "Error al generar la simulación. Verifica tu conexión o clave API en Settings > Secrets.", "error");
       } finally {
         loading.classList.add("hidden");
         btn.disabled = false;
