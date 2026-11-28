@@ -3,7 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>my hairstyles — Análisis de Cabello y Estilo</title>
+  <title>my hairstyles</title>
+  <meta name="description" content="Análisis de cabello y estilo con IA, recomendaciones personalizadas y probador virtual de cortes." />
+  <meta property="og:title" content="my hairstyles" />
+  <meta property="og:description" content="Análisis de cabello y estilo con IA, recomendaciones personalizadas y probador virtual de cortes." />
+  <link rel="icon" href="/favicon.ico" />
 
   <!-- Tipografías editoriales y modernas -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -241,15 +245,6 @@
             <line x1="12" y1="3" x2="12" y2="15" />
           </svg>
           <span>Subir Foto</span>
-        </button>
-
-        <!-- Botón Ajustes (Clave API) -->
-        <button id="btn-open-settings" type="button" class="relative p-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/12 hover:border-gold-400/45 text-slate-200 transition cursor-pointer" title="Ajustes de clave API Gemini" aria-label="Ajustes">
-          <svg width="17" height="17" class="w-4 h-4 sm:w-[18px] sm:h-[18px]" viewBox="0 0 24 24" fill="none" stroke="#E7CA94" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="3" />
-            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
-          </svg>
-          <span id="settings-active-dot" class="hidden absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-emerald-400 ring-2 ring-obsidian"></span>
         </button>
       </div>
     </div>
@@ -945,43 +940,6 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- MODAL 4: AJUSTES DE CLAVE API (PARA APK / USO STANDALONE)              -->
-  <!-- ===================================================================== -->
-  <div id="settings-modal" class="hidden fixed inset-0 z-50 bg-obsidian/88 backdrop-blur-md flex items-center justify-center p-3 sm:p-5">
-    <div class="glass-card w-full max-w-md max-h-[92dvh] rounded-3xl overflow-hidden flex flex-col border-gold-300/25">
-      <div class="px-5 py-4 border-b border-white/10 flex items-center justify-between bg-midnight/80">
-        <h3 class="text-sm sm:text-base font-bold text-white">Ajustes de Inteligencia Artificial</h3>
-        <button id="btn-close-settings" type="button" class="p-2 rounded-xl bg-white/5 hover:bg-white/12 text-slate-300 cursor-pointer" aria-label="Cerrar ajustes">
-          <svg width="18" height="18" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="#E2E8F0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <line x1="18" y1="6" x2="6" y2="18" />
-            <line x1="6" y1="6" x2="18" y2="18" />
-          </svg>
-        </button>
-      </div>
-
-      <div class="p-5 space-y-4 overflow-y-auto custom-scroll">
-        <p class="text-xs text-slate-300 leading-relaxed">
-          Si estás usando esta app desde un archivo <strong>.apk</strong> en tu celular, pega aquí tu clave de API de Google Gemini (disponible gratis en <span class="text-gold-300">aistudio.google.com</span>). En vista previa puedes dejarlo vacío.
-        </p>
-
-        <div>
-          <label for="input-api-key" class="block text-xs font-semibold text-gold-200 mb-1.5">Clave API de Gemini (opcional)</label>
-          <input id="input-api-key" type="password" placeholder="AIzaSy..." class="w-full px-3.5 py-2.5 rounded-xl bg-midnight border border-white/15 text-xs sm:text-sm text-white focus:outline-none focus:border-gold-400" />
-        </div>
-
-        <div class="flex items-center gap-2.5">
-          <button id="btn-save-api-key" type="button" class="btn-gold flex-1 py-2.5 rounded-xl text-xs font-extrabold uppercase tracking-wider cursor-pointer">
-            Guardar Clave
-          </button>
-          <button id="btn-clear-api-key" type="button" class="px-4 py-2.5 rounded-xl bg-white/6 hover:bg-rose-500/20 border border-white/12 hover:border-rose-400/40 text-xs font-semibold text-slate-200 cursor-pointer">
-            Borrar
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ===================================================================== -->
   <!-- CONTENEDOR DE NOTIFICACIONES (TOAST)                                   -->
   <!-- ===================================================================== -->
   <div id="toast-container" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-[60] flex flex-col gap-2 w-[92vw] max-w-md pointer-events-none"></div>
@@ -1207,15 +1165,8 @@
     };
 
     // =========================================================================
-    // 2. UTILIDADES (API KEY, BACKOFF, TOAST, ÍCONOS SVG)
+    // 2. UTILIDADES (BACKOFF, TOAST, ÍCONOS SVG)
     // =========================================================================
-    function getApiKey() {
-      try {
-        return (localStorage.getItem("studiocapilar_gemini_api_key") || "").trim();
-      } catch {
-        return "";
-      }
-    }
 
     async function fetchWithRetry(url, options, maxRetries = 4) {
       let delay = 1000;
@@ -1391,15 +1342,6 @@
       });
     }
 
-    function updateSettingsIndicator() {
-      const dot = document.getElementById("settings-active-dot");
-      if (getApiKey()) {
-        dot.classList.remove("hidden");
-      } else {
-        dot.classList.add("hidden");
-      }
-    }
-
     function updateCompareBadge() {
       const badge = document.getElementById("compare-badge");
       const count = state.savedLooks.length;
@@ -1435,74 +1377,17 @@
       const overlay = document.getElementById("scanning-overlay");
       overlay.classList.remove("hidden");
 
-      const prompt = `Analiza el rostro y el cabello de la persona en esta foto para la categoría de estilo "${state.styleFilter}".
-Responde EXCLUSIVAMENTE en español y en JSON válido con los campos solicitados.
-Asigna puntajes realistas entre 60 y 98 y recomienda exactamente 5 cortes ideales para su tipo de rostro y textura.
-En el campo "icon" de cada recomendación usa solo uno de estos valores exactos: "crop", "sidepart", "quiff", "mullet", "buzz", "bob", "longlayers".`;
-
-      const payload = {
-        contents: [
-          {
-            role: "user",
-            parts: [
-              { text: prompt },
-              { inlineData: { mimeType, data: base64Data } }
-            ]
-          }
-        ],
-        generationConfig: {
-          responseMimeType: "application/json",
-          responseSchema: {
-            type: "OBJECT",
-            properties: {
-              faceShape: { type: "STRING" },
-              densityScore: { type: "INTEGER" },
-              densityLabel: { type: "STRING" },
-              textureScore: { type: "INTEGER" },
-              textureLabel: { type: "STRING" },
-              currentScore: { type: "INTEGER" },
-              currentLabel: { type: "STRING" },
-              hairlineScore: { type: "INTEGER" },
-              hairlineLabel: { type: "STRING" },
-              overallScore: { type: "INTEGER" },
-              overallLabel: { type: "STRING" },
-              recommendations: {
-                type: "ARRAY",
-                items: {
-                  type: "OBJECT",
-                  properties: {
-                    name: { type: "STRING" },
-                    match: { type: "INTEGER" },
-                    maintenance: { type: "STRING" },
-                    icon: { type: "STRING" },
-                    reason: { type: "STRING" },
-                    barberGuide: { type: "STRING" }
-                  },
-                  required: ["name", "match", "maintenance", "icon", "reason", "barberGuide"]
-                }
-              }
-            },
-            required: [
-              "faceShape", "densityScore", "densityLabel", "textureScore", "textureLabel",
-              "currentScore", "currentLabel", "hairlineScore", "hairlineLabel",
-              "overallScore", "overallLabel", "recommendations"
-            ]
-          }
-        }
-      };
-
       try {
-        const apiKey = getApiKey();
-        const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
-        const res = await fetchWithRetry(url, {
+        const res = await fetchWithRetry("/api/analyze", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
+          body: JSON.stringify({
+            imageBase64: base64Data,
+            mimeType,
+            styleFilter: state.styleFilter
+          })
         });
-        const data = await res.json();
-        const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-        if (!rawText) throw new Error("Respuesta vacía del modelo.");
-        const parsed = JSON.parse(rawText);
+        const parsed = await res.json();
 
         state.analysis = {
           faceShape: parsed.faceShape || "Rostro Ovalado",
@@ -1527,7 +1412,7 @@ En el campo "icon" de cada recomendación usa solo uno de estos valores exactos:
         showToast("Análisis capilar con IA completado.", "success");
       } catch (err) {
         renderMetrics();
-        showToast("No se pudo conectar con la IA. Verifica tu conexión o clave en Ajustes.", "error");
+        showToast("No se pudo conectar con la IA. Verifica tu conexión o intenta de nuevo.", "error");
       } finally {
         overlay.classList.add("hidden");
       }
@@ -1581,35 +1466,21 @@ ${colorText}
 ${beardText}
 CRITICAL: Preserve the exact identity, face shape, eyes, nose, skin tone, expression, clothing, lighting, and background of the original person. Produce a photorealistic salon studio portrait.`;
 
-      const payload = {
-        contents: [
-          {
-            role: "user",
-            parts: [
-              { text: prompt },
-              { inlineData: { mimeType: state.userImageMime, data: state.userImageBase64 } }
-            ]
-          }
-        ],
-        generationConfig: {
-          responseModalities: ["TEXT", "IMAGE"]
-        }
-      };
-
       try {
-        const apiKey = getApiKey();
-        const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-image:generateContent?key=${apiKey}`;
-        const res = await fetchWithRetry(url, {
+        const res = await fetchWithRetry("/api/tryon", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
+          body: JSON.stringify({
+            imageBase64: state.userImageBase64,
+            mimeType: state.userImageMime,
+            prompt
+          })
         });
         const data = await res.json();
-        const part = data?.candidates?.[0]?.content?.parts?.find(p => p.inlineData);
-        if (!part?.inlineData?.data) throw new Error("No se recibió imagen simulada.");
+        if (!data?.data) throw new Error("No se recibió imagen simulada.");
 
-        const outMime = part.inlineData.mimeType || "image/png";
-        const outUrl = `data:${outMime};base64,${part.inlineData.data}`;
+        const outMime = data.mimeType || "image/png";
+        const outUrl = `data:${outMime};base64,${data.data}`;
 
         state.tryOnCache[cacheKey] = outUrl;
         const lookLabel = `${cut.name}${color !== "mantener color natural" ? " (" + color.split(" ")[0] + ")" : ""}`;
@@ -1621,7 +1492,7 @@ CRITICAL: Preserve the exact identity, face shape, eyes, nose, skin tone, expres
         showTryOnResult(outUrl);
         showToast("Simulación generada con éxito.", "success");
       } catch (err) {
-        showToast("Error al generar la simulación. Revisa tu conexión o clave API en Ajustes.", "error");
+        showToast("Error al generar la simulación. Verifica tu conexión o clave API en Settings > Secrets.", "error");
       } finally {
         loading.classList.add("hidden");
         btn.disabled = false;
@@ -1921,7 +1792,6 @@ CRITICAL: Preserve the exact identity, face shape, eyes, nose, skin tone, expres
       renderStyleFilterButtons();
       renderManualCutSelector();
       renderRecommendations();
-      updateSettingsIndicator();
       updateCompareBadge();
 
       // Subir foto
@@ -2020,33 +1890,8 @@ CRITICAL: Preserve the exact identity, face shape, eyes, nose, skin tone, expres
       document.getElementById("compare-select-b").addEventListener("change", updateCompareImages);
       document.getElementById("btn-download-compare").addEventListener("click", downloadCombinedComparison);
 
-      // Ajustes
-      document.getElementById("btn-open-settings").addEventListener("click", () => {
-        document.getElementById("input-api-key").value = getApiKey();
-        document.getElementById("settings-modal").classList.remove("hidden");
-      });
-      document.getElementById("btn-close-settings").addEventListener("click", () => {
-        document.getElementById("settings-modal").classList.add("hidden");
-      });
-      document.getElementById("btn-save-api-key").addEventListener("click", () => {
-        const val = document.getElementById("input-api-key").value.trim();
-        try {
-          if (val) localStorage.setItem("studiocapilar_gemini_api_key", val);
-          else localStorage.removeItem("studiocapilar_gemini_api_key");
-        } catch {}
-        updateSettingsIndicator();
-        document.getElementById("settings-modal").classList.add("hidden");
-        showToast("Configuración guardada.", "success");
-      });
-      document.getElementById("btn-clear-api-key").addEventListener("click", () => {
-        document.getElementById("input-api-key").value = "";
-        try { localStorage.removeItem("studiocapilar_gemini_api_key"); } catch {}
-        updateSettingsIndicator();
-        showToast("Clave eliminada.", "info");
-      });
-
       // Cerrar modales tocando el fondo oscuro
-      ["style-modal", "compare-modal", "settings-modal"].forEach(id => {
+      ["style-modal", "compare-modal"].forEach(id => {
         document.getElementById(id).addEventListener("click", e => {
           if (e.target.id === id) document.getElementById(id).classList.add("hidden");
         });

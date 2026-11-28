@@ -1,0 +1,10 @@
+{
+  "name": "my hairstyles",
+  "description": "Análisis de cabello y estilo con IA, recomendaciones personalizadas y probador virtual de cortes.",
+  "requestFramePermissions": [
+    "camera"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
